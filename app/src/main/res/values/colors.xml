@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorAccent">@color/mainColor</color>
+    <color name="colorAccentDark">@color/mainColor</color>
+    <color name="colorPrimary">@color/mainColor</color>
+    <color name="colorPrimaryDark">@color/mainColor</color>
+    <color name="dark_grey_more">#3C3B3B</color>
+    <color name="mainColor">#FF3D24</color>
+    <color name="red">#EED30000</color>
+    <color name="TabColor">#0C0C0C</color>
+    <color name="tintCol">#9C9B9B</color>
+    <color name="cropItem">#C9C9C9</color>
+    <color name="white">#FDFBFB</color>
+    <color name="black">#070707</color>
+    <color name="black_40">#66070707</color>
+    <color name="dark_grey">#535252</color>
+    <color name="gray">#A2494848</color>
+    <color name="grayText">#979696</color>
+    <color name="BackgroundColor">#484951</color>
+    <color name="BackgroundCardColor">#232323</color>
+    <color name="black_transparent">#64040303</color>
+    <color name="rate_btn">#FF9C2A</color>
+    <color name="btn_bg_color">#2E3037</color>
+    <color name="share_btn">#61D66A</color>
+    <!-- Native Ad Colors -->
+    <color name="ad_attribution_background_color">#1B6EF4</color>
+    <color name="ad_background_color">#FFFCFC</color>
+    <color name="ad_heading_color">#020202</color>
+    <color name="ad_body_text_color">#252424</color>
+
+    <!--splash-->
+    <color name="bg_splash_screen">#040023</color>
+
+    <!-- Video maker -->
+    <!--    <color name="colorPrimary">#1e183c</color>-->
+    <!--    <color name="colorPrimaryDark">#24232B</color>-->
+    <!--    <color name="colorAccent">#1e183c</color>-->
+    <color name="black_transperent">#90000000</color>
+
+    <color name="theme_blue1">#1cabf1</color>
+    <color name="theme_blue2">#145fd6</color>
+    <color name="theme_blue3">#092f9a</color>
+
+    <color name="theme_orange1">#f7b229</color>
+    <color name="theme_orange2">#f47d21</color>
+    <color name="theme_orange3">#ec4518</color>
+
+    <color name="theme_purple1">#e58df5</color>
+    <color name="theme_purple2">#ae48d8</color>
+    <color name="theme_purple3">#5919ad</color>
+
+    <color name="black_30">#30000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="mainbgcolor">#1e183c</color>
+    <color name="stickerline">#ed8c28</color>
+    <color name="colorwhite">#FFFFFF</color>
+    <color name="wavebgcolor">@color/bottom_bg_color</color>
+    <color name="m_black_less_than_40_opacity">#60000000</color>
+    <color name="colorGray">#ffeeeeee</color>
+
+    <color name="grey_200">#eeeeee</color>
+    <color name="grey_400">#bdbdbd</color>
+    <color name="grey_500">#9e9e9e</color>
+    <color name="black30">#4A070707</color>
+    <color name="white30">#F1F1F1</color>
+    <color name="transparent_black_60">#23000000</color>
+    <color name="transprent">#50000000</color>
+    <color name="gray_light">#e5e5e5</color>
+
+    <!--   Music Waveform   -->
+    <color name="grid_line">#009E8787</color>
+    <color name="waveform_selected">#C23FFFB1</color>
+    <color name="waveform_unselected">#265DFABA</color>
+    <color name="waveform_unselected_bkgnd_overlay">#0E535252</color>
+    <color name="selection_border">#B4B4B3</color>
+    <color name="playback_indicator">#C8C8C8</color>
+    <color name="timecode">#EBEBEB</color>
+    <color name="timecode_shadow">#B4B3B3</color>
+
+    <color name="filter_0">#00ffffff</color>
+    <color name="filter_1">#1effffff</color>
+    <color name="filter_10">#e1ffffff</color>
+    <color name="filter_2">#37ffffff</color>
+    <color name="filter_3">#50ffffff</color>
+    <color name="filter_4">#69ffffff</color>
+    <color name="filter_5">#82ffffff</color>
+    <color name="filter_6">#9bffffff</color>
+    <color name="filter_7">#b4ffffff</color>
+    <color name="filter_8">#c8ffffff</color>
+    <color name="filter_9">#dcffffff</color>
+
+
+    <color name="toptextcolor">#fff</color>
+    <color name="opacitywhite">#80ffffff</color>
+    <color name="video_process_bg_color">#1e183c</color>
+    <color name="bottom_bg_color">#170f2a</color>
+
+    <color name="imagepickerColor">#24232B</color>
+    <color name="buttonColor">#9364FF</color>
+
+    <color name="icon_active_color">#FF8BAB</color>
+    <color name="icon_inactive_color">#434343</color>
+    <color name="icon_bg_color">#F9F9F9</color>
+    <color name="icon_text_color">#FF8BAB</color>
+    <color name="icon_text_inactive_color">#C9C9C9</color>
+    <color name="icon_normal_color">#979caa</color>
+
+    <color name="unselected_folder_name_bg">#10000000</color>
+    <color name="selected_folder_name_bg">#E9570CA2</color>
+</resources>

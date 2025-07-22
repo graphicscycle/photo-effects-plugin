@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="@dimen/_70sdp"
+    android:layout_height="@dimen/_55sdp"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <ImageView
+        android:id="@+id/icon_folder"
+        android:background="@drawable/ic_folder"
+        android:src="@drawable/music_inactive"
+        android:layout_width="@dimen/_40sdp"
+        android:padding="@dimen/_5sdp"
+        android:layout_height="@dimen/_40sdp"
+        android:scaleType="centerCrop"
+        app:tint="@color/theme_blue3" />
+
+    <TextView
+        android:id="@+id/name_folder"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/unselected_folder_name_bg"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/_5sdp"
+        android:maxLines="1"
+        android:singleLine="true"
+        android:text="Name Folder"
+        android:textColor="@color/toptextcolor"
+        android:textSize="@dimen/_12sdp" />
+
+</LinearLayout>

@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Photo Video Editor &amp; Maker</string>
+
+    <!--  Billing & Purchase -->
+    <!--remove this key and add your license key-->
+    <string name="play_console_license">MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4mfJI0kkVyrztYET0WktOjjPkdER7tIyYLEuFZTofyyXupyi8bbmVpAUawH62CkJaJqQdC1gn4q6c5LcJkEPSaN772RW+bkrrqF8RCQQ6jFVzwBlpRo4iSCX1lVz3FteCoamnRikMArPEvWVo+5jYkaQ5xSpDRwH9yAwVsL47DEKsbkeOKfUSrrAIdgNpi0twnlZK4dTx8Ul1pkRbn+y5KXiY0FrfOCMpR77ckAdY6L13wOtGzMGX90zqLWt1Qn7SAueWJ/Zwgz1x7bvq8Knl8w3SCk9nXW/I2520qUUCMGIiO5KTNDYA/vPlmutE6K8vJJjy7ApJ+czlQupadvoxQIDAQAB</string>
+    <!--remove this product ID "remove_ads_permanent" and add your product ID-->
+    <string name="product_id">com.polishplus</string>
+
+    <!-- OneSignal ID -->
+    <string name="oneSignal_id" translatable="false">caf94bcc-0fd4-4ed1-8782-135bced8b773</string>
+
+    <!-- Admob Ads -->
+    <string name="Admob_ID">pub-9583270924026892</string>
+    <string name="id_app_ads">ca-app-pub-9877635475483541~1151776513</string>
+    <string name="banner_id">ca-app-pub-9877635475483541/7108479078</string>
+    <string name="interstitial">ca-app-pub-9877635475483541/1861512510</string>
+    <string name="native_ads">ca-app-pub-9583270924026892/1601270054</string>
+
+    <!--Email, Privacy, Developer Acount-->
+    <string name="email_feedback">photoandvideoeditor@gmail.com</string>
+    <string name="policy_url">https://sites.google.com/view/photovideoeditormaker/home</string>
+    <string name="terms_url">https://sites.google.com/view/photo-video-editor-maker</string>
+    <string name="developer_account_link">https://play.google.com/store/apps/dev?id=6584495725981374366</string>
+
+    <!--File Provider-->
+    <string name="file_provider">com.photoandvideoeditor.provider</string>
+
+    <string name="text_title_dialog_sort_by_photo">Sort photo by</string>
+    <string name="text_title_dialog_sort_by_album">Sort album by</string>
+    <string name="ad_attribution">Ad</string>
+    <string name="rating_promote">We are working hard for a better user experience. \nWe\'d greatly appreciate if you can rate us.</string>
+    <string name="rating_title_1">Oh, no!</string>
+    <string name="rating_title_2">We like you too!</string>
+    <string name="rating_text_1">Please leave us some feedback.</string>
+    <string name="rating_text_4">Thanks for your feedback.</string>
+    <string name="rating_text_5">The best we can get :)</string>
+    <string name="feedback">Feed back</string>
+    <string name="tap_to_select">All Albums</string>
+    <string name="select_photo">Select Photos</string>
+    <string name="rating_dialog_feedback_title">Feedback</string>
+    <string name="text_images">(%1$d)</string>
+    <string name="select_images">Select 2–9 photos</string>
+    <string name="text_title_activity_album">Albums</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="rate_us">Rate us</string>
+    <string name="settings">More app</string>
+    <string name="press_back">Please press back again to exit</string>
+    <string name="share_friend">Share app</string>
+    <string name="sharpen">Sharpen</string>
+    <string name="hue">Hue</string>
+    <string name="exposure">Exposure</string>
+    <string name="saturation">Saturation</string>
+    <string name="choose_email">Choose an app</string>
+    <string name="brightness">Brightness</string>
+    <string name="contrast">Contrast</string>
+    <string name="rating_dialog_maybe_later">Maybe later</string>
+    <string name="rating_dialog_submit">Submit</string>
+    <string name="dialog_discard_title">Changes will not be saved. Do you want to proceed?</string>
+    <string name="discard">Discard</string>
+    <string name="edit">Editor</string>
+    <string name="collage">Collage</string>
+    <string name="camera">Camera</string>
+    <string name="gallery">Gallery</string>
+    <string name="please_try_again">Oops, Please try again...</string>
+    <string name="directory">/.PhotoEditorTemp/</string>
+    <string name="importing_image">Importing image…</string>
+    <string name="import_img_warning">Please import image!!!</string>
+    <string name="import_error">Error while getting image.</string>
+    <string name="drag_color">Drag POINTER to earse.</string>
+    <string name="redoing">Redoing</string>
+    <string name="drag_bw">Drag POINTER to restore image.</string>
+    <string name="undoing">Undoing</string>
+    <string name="msg_draw_lasso">Draw a closed path.</string>
+    <string name="msg_up_arrow">Click UP arrow to get options</string>
+    <string name="msg_auto_btn">Click AUTO button to perform auto erase</string>
+    <string name="msg_lasso_btn">Click EXTRACT button</string>
+    <string name="msg_manual_btn">Click MANUAL button to manually erase</string>
+    <string name="msg_bw_btn">Click RESTORE button to restore image</string>
+    <string name="msg_zoom_btn">Click ZOOM button to drag and zoom image.</string>
+    <string name="txt_not_detect_human">Human detection is failed. Please try again.</string>
+    <string name="cut_photo">Select Photo</string>
+    <string name="cut_outside">Cut Outside</string>
+    <string name="cut_inside">Cut Inside</string>
+    <string name="radius">Size</string>
+    <string name="threshold">Threshold</string>
+    <string name="offset">Offset</string>
+    <string name="auto">Auto</string>
+    <string name="lasso">Extract</string>
+    <string name="erase">Manual</string>
+    <string name="restore">Restore</string>
+    <string name="zoom">Zoom</string>
+    <string name="whitebalance">whitebalance</string>
+    <string name="vignette">vignette</string>
+    <string name="on_internet">No internet connection</string>
+    <string name="connect_internet">Please connect to the internet . Until you save!</string>
+    <string name="ok">Ok</string>
+
+    <string name="btn_free_trial">7-Day Free Trial</string>
+    <string name="btn_billing">One Time Purchase</string>
+
+    <string-array name="array_sort_value">
+        <item>Name</item>
+        <item>Size</item>
+        <item>Date</item>
+    </string-array>
+
+    <string name="no_ads_evermore">No ads evermore</string>
+    <string name="continue_btn">Continue</string>
+    <string name="use_without_internet">Use without internet.</string>
+    <string name="access_to_all_features">Access to All features.</string>
+    <string name="join_full_experience">Upgrade to Pro</string>
+    <string name="email_app_not_installed">Email app not installed</string>
+
+    <string name="adsCount">1</string>
+
+    <string name="info_link">More open source from Pixplicity:\nhttp://github.com/Pixplicity</string>
+    <string name="page_number_1d">Page #%d</string>
+    <string name="landscape_wallpaper">Landscape Wallpaper</string>
+    <string name="portrait">Portrait</string>
+    <string name="landscape">Landscape</string>
+    <string name="square">Square</string>
+    <string name="details">Details</string>
+    <string name="home">Home</string>
+    <string name="categories">Categories</string>
+    <string name="cancel">Cancel</string>
+    <string name="kilobyte">KB</string>
+    <string name="label_select_video">Select Video</string>
+    <string name="lost_your_internet_connection">\"It\'s just that you lost your internet connection\"</string>
+    <string name="megabyte">MB</string>
+    <string name="Kotlins_api">Encryption_API</string>
+    <string name="Kotlins_key">Encryption_Key</string>
+    <string name="first">aHR0cCUzQSUyRiUy</string>
+    <string name="no_internet_connection">No Internet Connection!</string>
+    <string name="permission_Camera">Phone State</string>
+    <string name="permission_guide">You need to allow App to access the following permissions to use this app:</string>
+    <string name="permission_write_ex_storage">WRITE_EXTERNAL_STORAGE</string>
+    <string name="pick_image_intent_chooser_title">Select source</string>
+    <string name="positive">Yes</string>
+    <string name="share_txt">Download Lyrical Video Maker app 2021</string>
+    <string name="share_image_via">Share Image</string>
+    <string name="share_app_message">Create a video based on your photos. Click the link below to download the app immediately</string>
+    <string name="share">Create a video based on your photos. Click the link below to download the app immediately \n\nhttps://play.google.com/store/apps/details?id=</string>
+    <string name="share1">Advanced Photo Video Editor &amp; Maker. Click the link below to download the app immediately \n\nhttps://play.google.com/store/apps/details?id=</string>
+    <string name="rating_dialog_cancel">Cancel</string>
+    <string name="rating_dialog_experience">How was your experience with us?</string>
+    <string name="dialog_detail">Create lyrical videos based on your photos. Click the link below to download the app immediately \n\nhttps://play.google.com/store/apps/infiapp/details?id=solution</string>
+    <string name="rating_dialog_never">Never</string>
+    <string name="color">UuY29tJTJGaW5maWFwcCUyRkFkbWluUGFu</string>
+    <string name="rating_dialog_suggestions">Suggest us what went wrong and we\'ll work on it!</string>
+    <string name="s1">Save image</string>
+    <string name="s2">Allow Ad to store image in Picture gallery?</string>
+    <string name="s3">Accept</string>
+    <string name="s4">Decline</string>
+    <string name="s5">Create calendar event</string>
+    <string name="s6">Allow Ad to create a calendar event?</string>
+    <string name="s7">Test Ad</string>
+    <string name="save">Save</string>
+    <string name="negative">No</string>
+    <string name="open">open</string>
+    <string name="close">close</string>
+    <string name="crop__pick_error">Error Crop</string>
+    <string name="short_seconds">sec</string>
+    <string name="unity_inter">unity_inter</string>
+    <string name="install_fb">Please Install Facebook</string>
+    <string name="search_hint">Search Videos</string>
+    <string name="toast_cannot_retrieve_selected_video">Cannot retrieve selected video</string>
+    <string name="trimming_progress">Please wait... finishing</string>
+    <string name="try_again">Try Again</string>
+    <string name="downloading">Downloading</string>
+    <string name="downloading_text">Please wait, Downloading Your Video</string>
+    <string name="signin">Signin</string>
+    <string name="btn_start">Start</string>
+    <string name="btn_view_album">Album</string>
+    <string name="btn_share">Share</string>
+    <string name="_u_privacy_policy_u_"><u>Privacy Policy</u></string>
+    <string name="pp"><u>Privacy Policy</u></string>
+    <string name="delete_tmp_error">Error deleting temporary file</string>
+    <string name="about_title">About Audio cutter</string>
+    <string name="about_text">Use Ringdroid to edit MP3, WAV, AAC, and AMR audio files and create ringtones, alarms, and notifications from them.\n\nTip: copy audio files to your SD card using a USB cable, or get MP3s using the Amazon MP3 application.\n\nTip: long-press on an audio file from the main screen to delete it. More below...\n\nTip: tap anywhere on the waveform to start playing at that position.\n\nTip: while playing, tap the word Start or End to quickly set the start and end markers to the current playback time.\n\nTip: Use the jog wheel for more precise adjustments.\n\nVersion 2.3\n\nDeveloper: Dominic Mazzoni\nGraphics: Joseph Wain\nSupport and evangelizing: Eugene Koh\nEnhancements: Dan Klufas\n\nRingdroid is free software, distributed under the Apache 2.0 license. Source code is on code.google.com\n</string>
+    <string name="no_extension_error">Sorry, audiocutter can\'t edit a file if it doesn\'t have an extension like .mp3 or .wav</string>
+    <string name="bad_extension_error">Sorry, Audio cutter is not yet able to edit files of type</string>
+    <string name="play_error">Unable to play this media file</string>
+    <string name="no_unique_filename">Unable to find unique filename</string>
+    <string name="read_error">Error reading file</string>
+    <string name="pick_image_from_gallery">PICK IMAGE FROM GALLERY</string>
+    <string name="video_text_images">Selected %1$d / 30</string>
+    <string name="text_button_done">Done</string>
+    <string name="video_text_title_activity_album">Select photos</string>
+    <string name="action_sort">Sort</string>
+    <string name="delete_msg">Are you sure you want to delete this file?</string>
+    <string name="back_msg">Are you sure\nyou want to apply?</string>
+    <string name="back_m">Are you sure you want to back?</string>
+    <string name="duration">00:00</string>
+    <string name="progress_dialog_saving">Saving...</string>
+    <string name="no_space_error">Your SD card is full, there is not enough space to save this file.</string>
+    <string name="write_error">Error writing file</string>
+    <string name="alert_title_failure">Error</string>
+    <string name="too_small_error">Can\'t save a file that small, try making it longer.</string>
+    <string name="alert_ok_button">OK</string>
+    <string name="artist_name">Movie Title</string>
+    <string name="reset">Reset Password</string>
+    <string name="icon_desc">Ad icon</string>
+    <string name="image_desc">Ad image</string>
+    <string name="sponsored">Sponsored</string>
+    <string name="error_toast">Something went wrong ! try later</string>
+    <string name="send">Send</string>
+    <string name="phone_number_with_country_code">Phone number (with country code)</string>
+    <string name="male">Male</string>
+    <string name="deactive_account_text">If you do not want to use this account you can de-active easily.</string>
+    <string name="deactivate_account">Deactivate Account</string>
+    <string name="account_deactivate_info"><![CDATA[Your account will be deactivate & only admin can activate again.]]></string>
+    +
+    <string name="enter_password">Enter Password</string>
+    <string name="reason_to_deactivate_account">Reason to deactivate account</string>
+    <string name="ccl_cancel">Cancel</string>
+    <string name="ccl_ok">OK</string>
+    <string name="active_subscription">Active Subscription</string>
+    <string name="user_name_">User Name:</string>
+    <string name="active_plan_">Active Plan:</string>
+    <string name="email_">Email:</string>
+    <string name="expire_date_">Expire Date:</string>
+    <string name="upgrade_membership">Upgrade Membership</string>
+    <string name="no_subscription_history">No subscription history found.</string>
+    <string name="plan">Plan</string>
+    <string name="p_date">P.Date</string>
+    <string name="action">Action</string>
+    <string name="status">Status</string>
+    <string name="no_internet">No internet connection !</string>
+    <string name="please_select_your_payment_method">Please select your payment method</string>
+    <string name="no_data_found">No data found.</string>
+    <string name="featured_tv_channels">Featured Tv Channel</string>
+    <string name="tv_channels">Tv Channels</string>
+    <string name="all_kids_videos">All Kids Videos</string>
+    <string name="by_tapping_the_button_you_agree_to_oxxo_term_amp_condition_and_privacy_policy"><![CDATA[By tapping the button, you agree to Oxxo Term & Condition and Privacy Policy.]]></string>
+    <string name="invalid_card">Invalid card</string>
+    <string name="no_configuration_data_found">No configuration data found.</string>
+    <string name="please_login_first_to_see_favorite_list">Please login to see favorite list.</string>
+    <string name="failed_to_communicate">Failed to communicate with server. \nPlease check your API configuration</string>
+    <string name="please_wait_nvideo_is_in_process">Please Wait...\nVideo is in process</string>
+    <string name="_0_P">0 %</string>
+    <string name="_2_unlock_drip_effect_neon_effect_wing_effect_overlay_effect_filters_motion_effect_drip_art_mirror_effect_splash_amp_blur_pro_effect"><![CDATA[Can use unlimited features ]]></string>
+    <string name="exclusive_icons_and_music">Exclusive icons and music</string>
+    <string name="open_with_location">Open folder</string>
+    <string name="terms_conditions"><![CDATA[Terms & Conditions]]></string>
+    <!--    <string name="_2_unlock_drip_effect_neon_effect_wing_effect_overlay_effect_filters_motion_effect_drip_art_mirror_effect_splash_amp_blur_pro_effect"><![CDATA[2. Unlock - Drip effect - Neon effect - Wing effect - Overlay effect - Filters - Motion effect - Drip Art - Mirror effect - Splash & Blur Pro Effect]]></string>-->
+
+    <string name="start_marker">Start Marker</string>
+    <string name="end_marker">End Marker</string>
+    <string name="no_song_found">No Song Found</string>
+    <string name="h">H</string>
+    <string name="s">S</string>
+    <string name="l">L</string>
+    <string name="_0">0</string>
+    <string name="hsl">HSL</string>
+
+    <!-- video maker -->
+    <string name="video_not_create_yet">Video not create yet</string>
+    <string name="internal_storage">Internal Storage</string>
+
+</resources>

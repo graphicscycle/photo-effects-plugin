@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/hsl_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:orientation="vertical"
+    android:visibility="visible">
+
+    <com.photoandvideoeditor.widget.DragLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/icon_bg_color">
+
+        <ImageView
+            android:id="@+id/imageViewRatio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:adjustViewBounds="true" />
+    </com.photoandvideoeditor.widget.DragLayout>
+
+    <LinearLayout
+        android:id="@+id/hsl"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@color/icon_bg_color"
+        android:elevation="@dimen/_5sdp"
+        android:orientation="vertical"
+        android:visibility="visible">
+
+        <FrameLayout
+            android:id="@+id/constraint_layout_confirm_adjust"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_40sdp"
+            android:background="@color/icon_bg_color"
+            android:orientation="horizontal">
+
+            <com.balysv.materialripple.MaterialRippleLayout
+                style="@style/RippleStyleWhite"
+                android:layout_width="@dimen/_40sdp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_gravity="start">
+
+                <ImageView
+                    android:id="@+id/imageViewCloseRatio"
+                    android:layout_width="@dimen/_40sdp"
+                    android:layout_height="@dimen/_40sdp"
+                    android:onClick="onClick"
+                    android:padding="@dimen/_8sdp"
+                    android:src="@drawable/ic_round_close"
+                    app:tint="@color/dark_grey" />
+
+            </com.balysv.materialripple.MaterialRippleLayout>
+
+            <TextView
+                android:id="@+id/textViewTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="@font/font"
+                android:gravity="center"
+                android:text="@string/hsl"
+                android:textColor="@color/dark_grey"
+                android:textSize="@dimen/_13ssp" />
+
+            <View
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_3sdp"
+                android:layout_gravity="center"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/background_view" />
+
+
+            <com.balysv.materialripple.MaterialRippleLayout
+                style="@style/RippleStyleWhite"
+                android:layout_width="@dimen/_60sdp"
+                android:layout_height="match_parent"
+                android:layout_gravity="end"
+                android:layout_marginEnd="@dimen/_5sdp">
+
+                <Button
+                    android:id="@+id/imageViewSaveRatio"
+                    android:layout_width="@dimen/_50sdp"
+                    android:layout_height="@dimen/_25sdp"
+                    android:layout_gravity="center"
+                    android:background="@color/icon_active_color"
+                    android:onClick="onClick"
+                    android:text="@string/text_button_done"
+                    android:textAllCaps="false"
+                    android:textColor="@color/colorwhite" />
+
+            </com.balysv.materialripple.MaterialRippleLayout>
+
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="@dimen/_20sdp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/font"
+                android:gravity="center"
+                android:padding="@dimen/_3sdp"
+                android:text="@string/h"
+                android:textColor="@color/dark_grey"
+                android:textSize="@dimen/_15ssp" />
+
+            <TextView
+                android:id="@+id/tv_hue_value"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/font"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="@string/_0"
+                android:textColor="@color/icon_active_color"
+                android:textSize="@dimen/_13ssp" />
+
+            <SeekBar
+                android:id="@+id/seekBarHue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="200"
+                android:progress="100"
+                android:progressTint="@color/colorPrimary"
+                android:thumbTint="@color/colorAccent" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="@dimen/_20sdp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/font"
+                android:gravity="center"
+                android:padding="@dimen/_3sdp"
+                android:text="@string/s"
+                android:textColor="@color/dark_grey"
+                android:textSize="@dimen/_15ssp" />
+
+            <TextView
+                android:id="@+id/tv_sat_value"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/font"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="@string/_0"
+                android:textColor="@color/icon_active_color"
+                android:textSize="@dimen/_13ssp" />
+
+            <SeekBar
+                android:id="@+id/seekBarSat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="200"
+                android:progress="100"
+                android:progressTint="@color/colorPrimary"
+                android:thumbTint="@color/colorAccent" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="@dimen/_20sdp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/font"
+                android:gravity="center"
+                android:padding="@dimen/_3sdp"
+                android:text="@string/l"
+                android:textColor="@color/dark_grey"
+                android:textSize="@dimen/_15ssp" />
+
+            <TextView
+                android:id="@+id/tv_light_value"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/font"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="@string/_0"
+                android:textColor="@color/icon_active_color"
+                android:textSize="@dimen/_13ssp" />
+
+            <SeekBar
+                android:id="@+id/seekBarLight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="200"
+                android:progress="100"
+                android:progressTint="@color/colorPrimary"
+                android:thumbTint="@color/colorAccent" />
+
+        </LinearLayout>
+
+        <RadioGroup
+            android:id="@+id/colorselection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="15dp"
+            android:layout_marginBottom="10dp"
+            android:checkedButton="@+id/red"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/red"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="@android:color/holo_red_dark" />
+
+            <RadioButton
+                android:id="@+id/green"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="#00ff00" />
+
+            <RadioButton
+                android:id="@+id/blue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="#0000ff" />
+
+            <RadioButton
+                android:id="@+id/mergenta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="#ff0080" />
+
+            <RadioButton
+                android:id="@+id/yellow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="#fcc010" />
+
+            <RadioButton
+                android:id="@+id/cyan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="#4afcfe" />
+
+            <RadioButton
+                android:id="@+id/white"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="#ffffff" />
+
+        </RadioGroup>
+    </LinearLayout>
+</LinearLayout>

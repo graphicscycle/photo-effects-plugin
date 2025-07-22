@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/video_maker_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/imagepickerColor"
+    android:fitsSystemWindows="false"
+    android:keepScreenOn="true"
+    tools:context=".video_maker.activity.VideoMakerActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/animationView1"
+            android:layout_width="@dimen/_155sdp"
+            android:layout_height="@dimen/_155sdp"
+            app:lottie_autoPlay="true"
+            app:lottie_fileName="video_making_loading.json"
+            app:lottie_loop="true" />
+
+        <TextView
+            android:id="@+id/perTV"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:gravity="center"
+            android:text="@string/_0_P"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_30ssp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtx"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:gravity="center"
+            android:text="@string/please_wait_nvideo_is_in_process"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_15ssp" />
+    </LinearLayout>
+
+    <include layout="@layout/ad_banner_lay" />
+
+</FrameLayout>
