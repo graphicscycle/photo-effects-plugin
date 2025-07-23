@@ -238,20 +238,9 @@ public class MainActivity extends BaseActivity implements View.OnClickListener {
         super.onActivityResult(requestCode, resultCode, data);
 
         if (resultCode == RESULT_OK && requestCode == ImagePickerActivity.PICKER_REQUEST_CODE) {
-            KSUtil.videoPathList.clear();
-            KSUtil.videoPathList = data.getExtras().getStringArrayList(ImagePickerActivity.KEY_DATA_RESULT);
             if (KSUtil.videoPathList != null && !KSUtil.videoPathList.isEmpty()) {
-                StringBuilder sb = new StringBuilder("");
-                for (int i = 0; i < KSUtil.videoPathList.size(); i++) {
-                    sb.append("Image Path" + (i + 1) + ":" + KSUtil.videoPathList.get(i));
-                    sb.append("\n");
-
-                }
-                Log.e("Image", sb.toString());
-
                 Intent i2 = new Intent(MainActivity.this, SwapImageActivity.class);
                 startActivityForResult(i2, 0);
-
             }
         }
     }

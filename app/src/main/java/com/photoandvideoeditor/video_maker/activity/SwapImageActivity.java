@@ -36,6 +36,7 @@ import com.google.android.gms.ads.FullScreenContentCallback;
 import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.photoandvideoeditor.MyApplication;
 import com.photoandvideoeditor.R;
 import com.photoandvideoeditor.activities.BaseActivity;
@@ -55,6 +56,7 @@ import java.util.ArrayList;
 public class SwapImageActivity extends BaseActivity implements View.OnClickListener {
     AbsDynamicGridView absDynamicGridView;
     SwapperAdapter zapperAdapter;
+    FloatingActionButton addImage;
     ImageView back;
     ImageView done;
     ArrayList<String> local;
@@ -62,7 +64,7 @@ public class SwapImageActivity extends BaseActivity implements View.OnClickListe
 
     File myDir;
     MyApplication application;
-    RelativeLayout header;
+    FrameLayout header;
     FrameLayout banner_container;
     private AdView adView;
     private InterstitialAd interstitialAd;
@@ -110,17 +112,18 @@ public class SwapImageActivity extends BaseActivity implements View.OnClickListe
     }
 
     void init() {
-        header = (RelativeLayout) findViewById(R.id.header);
-        back = (ImageView) findViewById(R.id.back);
+        header = findViewById(R.id.header);
+        addImage = findViewById(R.id.fab_add_image);
+        back = findViewById(R.id.back);
         back.setOnClickListener(this);
 
-        done = (ImageView) findViewById(R.id.done);
+        done = findViewById(R.id.done);
         done.setOnClickListener(this);
-
+        addImage.setOnClickListener(this);
     }
 
     void initGrid() {
-        absDynamicGridView = (AbsDynamicGridView) findViewById(R.id.dynamicGrid);
+        absDynamicGridView = findViewById(R.id.dynamicGrid);
 
         zapperAdapter = new SwapperAdapter(SwapImageActivity.this, KSUtil.videoPathList, 2);
         absDynamicGridView.setAdapter(zapperAdapter);
@@ -143,11 +146,9 @@ public class SwapImageActivity extends BaseActivity implements View.OnClickListe
                     for (int i = oldPosition; i > newPosition; i--) {
                         KSUtil.videoPathList.set(i, KSUtil.videoPathList.get(i - 1));
                     }
-
                     KSUtil.videoPathList.set(newPosition, local.get(0));
 
                 } else {
-
                     local2 = new ArrayList<>();
                     local2.clear();
                     local2.add(KSUtil.videoPathList.get(oldPosition));
@@ -157,27 +158,18 @@ public class SwapImageActivity extends BaseActivity implements View.OnClickListe
                     }
 
                     KSUtil.videoPathList.set(newPosition, local2.get(0));
-
                 }
                 zapperAdapter.notifyDataSetChanged();
-
-
                 absDynamicGridView.stopEditMode();
-
-
             }
         });
         absDynamicGridView.setOnItemLongClickListener((parent, view, position, id) -> {
 
             absDynamicGridView.startEditMode(position);
-
             return true;
         });
         absDynamicGridView.setOnItemClickListener((parent, view, position, id) -> {
-
         });
-
-
     }
 
     @Override
@@ -187,11 +179,20 @@ public class SwapImageActivity extends BaseActivity implements View.OnClickListe
             case R.id.back:
                 onBackPressed();
                 break;
-
             case R.id.done:
-
                 showInterstitial();
+                break;
+            case R.id.fab_add_image:
+                if (KSUtil.videoPathList.size() < 30) {
+                    Intent mIntent = new Intent(this, ImagePickerActivity.class);
+                    mIntent.putExtra(ImagePickerActivity.KEY_LIMIT_MAX_IMAGE, 30 - KSUtil.videoPathList.size());
 
+                    mIntent.putExtra(ImagePickerActivity.KEY_LIMIT_MIN_IMAGE, 1);
+                    mIntent.putExtra(ImagePickerActivity.KEY_FROM_SWAP, true);
+                    startActivityForResult(mIntent, ImagePickerActivity.PICKER_REQUEST_CODE);
+                } else {
+                    Toast.makeText(SwapImageActivity.this, "You have already select max Images...", Toast.LENGTH_SHORT).show();
+                }
                 break;
         }
     }
@@ -219,7 +220,6 @@ public class SwapImageActivity extends BaseActivity implements View.OnClickListe
         protected Void doInBackground(Void... voids) {
 
             application.isEditEnable = false;
-
             application.selectedImages.clear();
             KSUtil.videoPathList.add(0, KSUtil.videoPathList.get(0));
             for (int i = 0; i < KSUtil.videoPathList.size(); i++) {
@@ -227,8 +227,6 @@ public class SwapImageActivity extends BaseActivity implements View.OnClickListe
                 idata.setImagePath(KSUtil.videoPathList.get(i));
                 application.selectedImages.add(i, idata);
             }
-
-
             return null;
         }
 
@@ -239,12 +237,10 @@ public class SwapImageActivity extends BaseActivity implements View.OnClickListe
             application.isEditEnable = false;
 
             Intent i2 = new Intent(SwapImageActivity.this, VideoThemeActivity.class);
-            startActivityForResult(i2,0);
-
-
+            startActivity(i2);
+            finish();
         }
     }
-
 
     public static final int ACTION_REQUEST_EDITIMAGE = 9;
 
@@ -261,8 +257,6 @@ public class SwapImageActivity extends BaseActivity implements View.OnClickListe
 //        PolishEditorActivity.start( outputFile.getAbsolutePath(), ACTION_REQUEST_EDITIMAGE);
 
         Uri uri = getImageContentUri(SwapImageActivity.this, new File(KSUtil.imgEditorPath));
-
-
     }
 
     public static Uri getImageContentUri(Context context, File imageFile) {
@@ -295,6 +289,9 @@ public class SwapImageActivity extends BaseActivity implements View.OnClickListe
 
         if (requestCode == ACTION_REQUEST_EDITIMAGE && resultCode == RESULT_OK) {
             handleEditorImage(data);
+        } else if (resultCode == RESULT_OK && requestCode == ImagePickerActivity.PICKER_REQUEST_CODE) {
+            initGrid();
+            zapperAdapter.refreshlist();
         }
     }
 
@@ -324,11 +321,7 @@ public class SwapImageActivity extends BaseActivity implements View.OnClickListe
                     new File(dir, children[i]).delete();
                 }
             }
-
-
             super.onBackPressed();
-
-
         }
     }
 
@@ -433,7 +426,7 @@ public class SwapImageActivity extends BaseActivity implements View.OnClickListe
             new Done().execute();
         } else {
             Toast.makeText(SwapImageActivity.this, "Please Select at list 4 Images...", Toast.LENGTH_SHORT).show();
-            gotoMain();
+//            gotoMain();
         }
     }
 
@@ -453,15 +446,11 @@ public class SwapImageActivity extends BaseActivity implements View.OnClickListe
             editor11.putInt("count", 0);
             editor11.apply();
 
-        if (interstitialAd != null) {
-            interstitialAd.show(this);
-        } else {
-
-            gotonext();
-
-              }
-
-
+            if (interstitialAd != null) {
+                interstitialAd.show(this);
+            } else {
+                gotonext();
+            }
         } else {
             gotonext();
         }
@@ -471,6 +460,6 @@ public class SwapImageActivity extends BaseActivity implements View.OnClickListe
     public void onResume() {
         super.onResume();
 
-    //    loadAd();
+        //    loadAd();
     }
 }

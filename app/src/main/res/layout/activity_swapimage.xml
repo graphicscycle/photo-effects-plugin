@@ -8,44 +8,38 @@
     android:fitsSystemWindows="false"
     android:keepScreenOn="true">
 
-
-    <RelativeLayout
+    <FrameLayout
         android:id="@+id/header"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_50sdp">
-
 
         <ImageView
             android:id="@+id/back"
             android:layout_width="@dimen/_30sdp"
             android:layout_height="match_parent"
-            android:layout_marginLeft="@dimen/_10sdp"
+            android:layout_gravity="start|center_vertical"
+            android:layout_marginStart="@dimen/_10sdp"
             android:src="@drawable/ic_arrow_back_black"
             app:tint="@color/dark_grey" />
-
 
         <ImageView
             android:id="@+id/done"
             android:layout_width="@dimen/_30sdp"
             android:layout_height="match_parent"
-            android:layout_alignParentRight="true"
-            android:layout_marginRight="@dimen/_12sdp"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="@dimen/_12sdp"
             android:src="@drawable/pdone"
             app:tint="@color/dark_grey" />
-
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
+            android:layout_gravity="center"
             android:text="Swap Images"
             android:textColor="@color/dark_grey"
-            android:textSize="@dimen/_14sdp"
+            android:textSize="@dimen/_14ssp"
             android:textStyle="bold" />
-
-
-    </RelativeLayout>
-
+    </FrameLayout>
 
     <com.photoandvideoeditor.video_maker.gridview.AbsDynamicGridView
         android:id="@+id/dynamicGrid"
@@ -60,6 +54,19 @@
         android:horizontalSpacing="@dimen/_15sdp"
         android:numColumns="2"
         android:verticalSpacing="@dimen/_15sdp" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_add_image"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignEnd="@id/dynamicGrid"
+        android:layout_alignBottom="@id/dynamicGrid"
+        android:layout_marginEnd="@dimen/_12sdp"
+        android:layout_marginBottom="@dimen/_12sdp"
+        android:backgroundTint="@color/dark_grey"
+        android:contentDescription="ADD BUTTON"
+        android:src="@drawable/ic_add"
+        app:rippleColor="@color/white" />
 
     <include
         layout="@layout/ad_banner_lay"

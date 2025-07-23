@@ -51,6 +51,7 @@ import com.photoandvideoeditor.video_maker.interfaces.OnListAlbum;
 import com.photoandvideoeditor.video_maker.model.ImageModel;
 import com.photoandvideoeditor.video_maker.util.Ads_Preference;
 import com.photoandvideoeditor.video_maker.util.Constants;
+import com.photoandvideoeditor.video_maker.util.KSUtil;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -61,6 +62,7 @@ public class ImagePickerActivity extends BaseActivity implements OnClickListener
     public static final String KEY_DATA_RESULT = "KEY_DATA_RESULT";
     public static final String KEY_LIMIT_MAX_IMAGE = "KEY_LIMIT_MAX_IMAGE";
     public static final String KEY_LIMIT_MIN_IMAGE = "KEY_LIMIT_MIN_IMAGE";
+    public static final String KEY_FROM_SWAP = "KEY_FROM_SWAP";
     public static final int PICKER_REQUEST_CODE = 1001;
     AlbumAdapter albumAdapter;
     ArrayList<ImageModel> dataListPhoto = new ArrayList();
@@ -70,6 +72,7 @@ public class ImagePickerActivity extends BaseActivity implements OnClickListener
     LinearLayout layoutListItemSelect;
     public static int limitImageMax = 30;
     int limitImageMin = 2;
+    private Boolean fromSwapFlag = false;
     ListAlbumAdapter listAlbumAdapter;
     public static ArrayList<ImageModel> listItemSelect;
     int pWHBtnDelete;
@@ -125,37 +128,35 @@ public class ImagePickerActivity extends BaseActivity implements OnClickListener
         pathList = new ArrayList<>();
         Bundle bundle = getIntent().getExtras();
         if (bundle != null) {
+            fromSwapFlag = bundle.getBoolean(KEY_FROM_SWAP, false);
             limitImageMax = bundle.getInt(KEY_LIMIT_MAX_IMAGE, 30);
             this.limitImageMin = bundle.getInt(KEY_LIMIT_MIN_IMAGE, 2);
-            if (this.limitImageMin > limitImageMax) {
-                finish();
+            if(fromSwapFlag){
+                this.limitImageMin = 1;
             }
-            if (this.limitImageMin < 1) {
+            if (this.limitImageMin > limitImageMax || this.limitImageMin < 1) {
                 finish();
             }
         }
         this.pWHItemSelected = (((int) (((getDisplayInfo(this).heightPixels) / 100.0f) * 25.0f)) / 100) * 80;
         this.pWHBtnDelete = (this.pWHItemSelected / 100) * 25;
 
-        btnBack = (ImageView) findViewById(R.id.back);
+        btnBack = findViewById(R.id.back);
         btnBack.setOnClickListener(v -> onBackPressed());
 
-        header = (RelativeLayout) findViewById(R.id.header);
+        header = findViewById(R.id.header);
+        footer = findViewById(R.id.footer);
 
-        footer = (LinearLayout) findViewById(R.id.footer);
-
-
-        this.gridViewListAlbum = (GridView) findViewById(R.id.gridViewListAlbum);
-        this.txtTotalImage = (TextView) findViewById(R.id.txtTotalImage);
+        this.gridViewListAlbum = findViewById(R.id.gridViewListAlbum);
+        this.txtTotalImage = findViewById(R.id.txtTotalImage);
 
         btnDone = findViewById(R.id.btnDone);
         btnDone.setOnClickListener(this);
 
-        this.layoutListItemSelect = (LinearLayout) findViewById(R.id.layoutListItemSelect);
-        this.horizontalScrollView = (HorizontalScrollView) findViewById(R.id.horizontalScrollView);
+        this.layoutListItemSelect = findViewById(R.id.layoutListItemSelect);
+        this.horizontalScrollView = findViewById(R.id.horizontalScrollView);
         this.horizontalScrollView.getLayoutParams().height = this.pWHItemSelected;
-        this.gridViewAlbum = (GridView) findViewById(R.id.gridViewAlbum);
-
+        this.gridViewAlbum = findViewById(R.id.gridViewAlbum);
 
         pd = new ProgressDialog(ImagePickerActivity.this);
         pd.setIndeterminate(true);
@@ -493,7 +494,6 @@ public class ImagePickerActivity extends BaseActivity implements OnClickListener
         imageItem.setScaleType(ImageView.ScaleType.CENTER_CROP);
         Glide.with(this).load(item.getPathFile()).placeholder(R.drawable.piclist_icon_default).into(imageItem);
 
-
         btnDelete.setOnClickListener(v -> {
             ImagePickerActivity.this.layoutListItemSelect.removeView(viewItemSelected);
             ImagePickerActivity.this.listItemSelect.remove(item);
@@ -547,7 +547,12 @@ public class ImagePickerActivity extends BaseActivity implements OnClickListener
     private void done(ArrayList<String> listString) {
         Intent mIntent = new Intent();
         setResult(Activity.RESULT_OK, mIntent);
-        mIntent.putStringArrayListExtra(KEY_DATA_RESULT, listString);
+        if(fromSwapFlag){
+            KSUtil.videoPathList.addAll(listString);
+        } else {
+            KSUtil.videoPathList.clear();
+            KSUtil.videoPathList = listString;
+        }
         finish();
     }
 

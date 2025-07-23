@@ -181,6 +181,11 @@ public class TextFragment extends DialogFragment implements View.OnClickListener
             });
 //            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(0));
         }
+
+//        if (getDialog() != null) {
+//            getDialog().setCancelable(true);
+//            getDialog().setCanceledOnTouchOutside(true);
+//        }
     }
 
     @Nullable
@@ -492,6 +497,7 @@ public class TextFragment extends DialogFragment implements View.OnClickListener
 
     private void initAddTextLayout() {
         this.textFunctions = getTextFunctions();
+        this.linear_layout_preview.setOnClickListener(this);
         this.image_view_keyboard.setOnClickListener(this);
         this.image_view_fonts.setOnClickListener(this);
         this.textViewFont.setOnClickListener(this);
@@ -741,8 +747,11 @@ public class TextFragment extends DialogFragment implements View.OnClickListener
                 this.scroll_view_change_color_layout.setVisibility(View.GONE);
                 this.scroll_view_change_font_adjust.setVisibility(View.GONE);
                 this.linear_layout_edit_text_tools.invalidate();
-//                this.inputMethodManager.toggleSoftInput(2, 0);
                 showKeyboard();
+                return;
+            case R.id.linear_layout_preview:
+                hideInput();
+                dismiss();
                 return;
             default:
         }
