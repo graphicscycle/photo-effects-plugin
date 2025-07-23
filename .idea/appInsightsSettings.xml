@@ -8,10 +8,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="com.photoandvideoeditor" />
+                  <option name="mobileSdkAppId" value="1:381681228598:android:ed3359caea77dd8a583197" />
+                  <option name="projectId" value="advancedphoto-editor" />
+                  <option name="projectNumber" value="381681228598" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />
