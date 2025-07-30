@@ -142,6 +142,7 @@ class HomeActivity : BaseActivity() {
         }
     }
 
+    @SuppressLint("CutPasteId")
     private fun initView() {
         rleVideo = findViewById(R.id.relative_layout_edit_video)
         rleCollage = findViewById(R.id.relative_layout_edit_collage)
@@ -150,10 +151,13 @@ class HomeActivity : BaseActivity() {
         btnBuyNow = findViewById(R.id.btn_buy_now)
         adView = findViewById(R.id.ads_view)
 
-        findViewById<MaterialRippleLayout?>(R.id.btn_try_now).setOnClickListener {
+        val tryEditNow = findViewById<MaterialRippleLayout>(R.id.btn_try_now)
+        val buyNow = findViewById<MaterialRippleLayout>(R.id.btn_buy_now)
+
+        tryEditNow.setOnClickListener {
             goToNext(HomeKeys.Gallery.name)
         }
-        findViewById<MaterialRippleLayout?>(R.id.btn_buy_now).setOnClickListener {
+        buyNow.setOnClickListener {
             startActivityForResult(
                 Intent(
                     this@HomeActivity,

@@ -29,6 +29,7 @@ public class Constants {
     public static final String PIX_MASK_FILE_NAME = "effect_";
     public static final String PIX_ICON_FILE_NAME = "small_";
 
+    public static String KEY_OPEN_FROM_MAIN = "openFromMain";
     public static String KEY_OPEN_FROM = "openFrom";
     public static String VALUE_OPEN_FROM_NEON = "openFromNeon";
     public static String VALUE_OPEN_FROM_DRIP = "openFromDrip";

@@ -39,8 +39,8 @@
                 style="@style/RippleStyleWhite"
                 android:layout_width="45dp"
                 android:layout_height="45dp"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="10dp">
+                android:layout_marginStart="@dimen/_8sdp"
+                android:layout_marginEnd="@dimen/_8sdp">
 
                 <ImageView
                     android:id="@+id/undo"
@@ -56,8 +56,8 @@
                 style="@style/RippleStyleWhite"
                 android:layout_width="45dp"
                 android:layout_height="45dp"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="10dp">
+                android:layout_marginStart="@dimen/_8sdp"
+                android:layout_marginEnd="@dimen/_8sdp">
 
                 <ImageView
                     android:id="@+id/redo"
@@ -203,7 +203,7 @@
             android:id="@+id/adView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="@dimen/_8sdp"
             ads:adSize="BANNER"
             ads:adUnitId="@string/banner_id" />
     </FrameLayout>
@@ -252,16 +252,16 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/constraintLayoutConfigCompare"
                 android:layout_width="match_parent"
-                android:layout_height="35dp"
+                android:layout_height="@dimen/_30sdp"
                 android:layout_marginBottom="5dp"
                 android:visibility="gone">
 
                 <ImageView
                     android:id="@+id/imageViewCompareAdjust"
-                    android:layout_width="35dp"
-                    android:layout_height="35dp"
-                    android:layout_marginStart="10dp"
-                    android:layout_marginEnd="10dp"
+                    android:layout_width="@dimen/_30sdp"
+                    android:layout_height="@dimen/_30sdp"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:layout_marginEnd="@dimen/_8sdp"
                     android:background="@drawable/background_flip"
                     android:onClick="onClick"
                     android:src="@drawable/icon_horizontal_flip"
@@ -380,16 +380,16 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/constraint_layout_confirm_compare"
                 android:layout_width="match_parent"
-                android:layout_height="35dp"
+                android:layout_height="@dimen/_30sdp"
                 android:layout_marginBottom="5dp"
                 app:layout_constraintBottom_toTopOf="@id/constraintLayoutFilter">
 
                 <ImageView
                     android:id="@+id/image_view_compare_filter"
-                    android:layout_width="35dp"
-                    android:layout_height="35dp"
-                    android:layout_marginStart="10dp"
-                    android:layout_marginEnd="10dp"
+                    android:layout_width="@dimen/_30sdp"
+                    android:layout_height="@dimen/_30sdp"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:layout_marginEnd="@dimen/_8sdp"
                     android:background="@drawable/background_flip"
                     android:onClick="onClick"
                     android:src="@drawable/icon_horizontal_flip"
@@ -500,13 +500,13 @@
                 <FrameLayout
                     android:id="@+id/constraint_layout_filters"
                     android:layout_width="match_parent"
-                    android:layout_height="110dp"
+                    android:layout_height="@dimen/_90sdp"
                     app:layout_constraintBottom_toBottomOf="parent">
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/recycler_view_filter"
                         android:layout_width="match_parent"
-                        android:layout_height="110dp"
+                        android:layout_height="@dimen/_90sdp"
                         android:orientation="horizontal"
                         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
@@ -515,6 +515,7 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
+
         <!--Adjust-->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/constraintLayoutAdjust"
@@ -648,11 +649,12 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
+
         <!--Overlay-->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/constraintLayoutConfirmCompareOverlay"
             android:layout_width="match_parent"
-            android:layout_height="35dp"
+            android:layout_height="@dimen/_30sdp"
             android:layout_marginBottom="5dp"
             android:background="@color/white"
             android:visibility="gone"
@@ -677,10 +679,10 @@
 
             <ImageView
                 android:id="@+id/image_view_compare_overlay"
-                android:layout_width="35dp"
-                android:layout_height="35dp"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="10dp"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:layout_marginEnd="@dimen/_8sdp"
                 android:background="@drawable/background_flip"
                 android:onClick="onClick"
                 android:src="@drawable/icon_horizontal_flip"
@@ -959,6 +961,7 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
+
         <!--Sticker-->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/constraint_layout_sticker"
@@ -984,8 +987,8 @@
                     android:id="@+id/imageViewAddSticker"
                     android:layout_width="45dp"
                     android:layout_height="45dp"
-                    android:layout_marginStart="10dp"
-                    android:layout_marginEnd="10dp"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:layout_marginEnd="@dimen/_8sdp"
                     android:background="@drawable/background_flip"
                     android:onClick="onClick"
                     android:padding="8dp"
@@ -1040,12 +1043,13 @@
                     android:layout_width="match_parent"
                     android:layout_height="180dp"
                     android:background="@color/dark_grey"
-                    android:paddingTop="10dp"
+                    android:paddingTop="@dimen/_8sdp"
                     app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
             </LinearLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
+
         <!--Blur-->
         <FrameLayout
             android:id="@+id/constraint_layout_blur"
@@ -1063,6 +1067,7 @@
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
         </FrameLayout>
+
         <!--Splash-->
         <FrameLayout
             android:id="@+id/constraint_layout_splash"
@@ -1080,91 +1085,8 @@
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
         </FrameLayout>
+
         <!--Paint-->
-        <FrameLayout
-            android:id="@+id/constraintLayoutPaintTool"
-            android:layout_width="wrap_content"
-            android:layout_height="35dp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginBottom="5dp"
-            android:visibility="gone"
-            app:layout_constraintBottom_toTopOf="@+id/constraintLayoutPaint">
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="180dp"
-                android:layout_height="35dp"
-                app:layout_constraintBottom_toTopOf="@+id/constraintLayoutPaint"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent">
-
-                <com.balysv.materialripple.MaterialRippleLayout
-                    style="@style/RippleStyleWhite"
-                    android:layout_width="35dp"
-                    android:layout_height="35dp"
-                    android:background="@drawable/background_flip"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
-
-                    <ImageView
-                        android:id="@+id/image_view_undo"
-                        android:layout_width="35dp"
-                        android:layout_height="35dp"
-                        android:onClick="onClick"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_undo"
-                        app:tint="@color/dark_grey" />
-
-                </com.balysv.materialripple.MaterialRippleLayout>
-
-                <com.balysv.materialripple.MaterialRippleLayout
-                    style="@style/RippleStyleWhite"
-                    android:layout_width="35dp"
-                    android:layout_height="35dp"
-                    android:layout_marginStart="15dp"
-                    android:layout_marginEnd="15dp"
-                    android:background="@drawable/background_flip"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
-
-                    <ImageView
-                        android:id="@+id/image_view_clean"
-                        android:layout_width="35dp"
-                        android:layout_height="35dp"
-                        android:onClick="onClick"
-                        android:padding="10dp"
-                        android:src="@drawable/ic_clean"
-                        app:tint="@color/dark_grey" />
-
-                </com.balysv.materialripple.MaterialRippleLayout>
-
-                <com.balysv.materialripple.MaterialRippleLayout
-                    style="@style/RippleStyleWhite"
-                    android:layout_width="35dp"
-                    android:layout_height="35dp"
-                    android:background="@drawable/background_flip"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
-
-                    <ImageView
-                        android:id="@+id/image_view_redo"
-                        android:layout_width="35dp"
-                        android:layout_height="35dp"
-                        android:onClick="onClick"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_redo"
-                        app:tint="@color/dark_grey" />
-
-                </com.balysv.materialripple.MaterialRippleLayout>
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-        </FrameLayout>
-
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/constraintLayoutPaint"
             android:layout_width="match_parent"
@@ -1174,16 +1096,18 @@
             android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent">
 
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <FrameLayout
                 android:id="@+id/constraint_layout_confirm_paint"
                 android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:layout_marginBottom="10dp"
-                app:layout_constraintBottom_toTopOf="@+id/constraintLayoutSeekbar">
+                android:layout_height="@dimen/_30sdp"
+                android:layout_marginBottom="@dimen/_8sdp"
+                app:layout_constraintBottom_toTopOf="@id/linearLayoutPaintBrush"
+                app:layout_constraintTop_toTopOf="parent">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
+                    android:layout_gravity="start"
                     android:orientation="horizontal"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -1191,339 +1115,282 @@
 
                     <com.balysv.materialripple.MaterialRippleLayout
                         style="@style/RippleStyleWhite"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp"
                         android:layout_marginStart="1dp"
                         android:layout_marginEnd="1dp">
 
                         <ImageView
                             android:id="@+id/imageViewSizePaint"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
                             android:onClick="onClick"
-                            android:padding="9dp"
+                            android:padding="@dimen/_6sdp"
                             android:src="@drawable/ic_brush_select" />
 
                     </com.balysv.materialripple.MaterialRippleLayout>
 
                     <com.balysv.materialripple.MaterialRippleLayout
                         style="@style/RippleStyleWhite"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp">
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp">
 
                         <ImageView
                             android:id="@+id/imageViewOpacityPaint"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
                             android:onClick="onClick"
-                            android:padding="12dp"
+                            android:padding="@dimen/_9sdp"
                             android:src="@drawable/ic_opacity" />
 
                     </com.balysv.materialripple.MaterialRippleLayout>
 
                     <com.balysv.materialripple.MaterialRippleLayout
                         style="@style/RippleStyleWhite"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp"
                         android:layout_marginStart="1dp"
                         android:layout_marginEnd="1dp">
 
                         <ImageView
                             android:id="@+id/imageViewEraserPaint"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
                             android:onClick="onClick"
-                            android:padding="10dp"
+                            android:padding="@dimen/_7sdp"
                             android:src="@drawable/ic_eraser" />
+
+                    </com.balysv.materialripple.MaterialRippleLayout>
+
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        style="@style/RippleStyleWhite"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:layout_gravity="center"
+                        android:elevation="@dimen/_6sdp">
+
+                        <ImageView
+                            android:id="@+id/image_view_clean"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
+                            android:onClick="onClick"
+                            android:padding="@dimen/_9sdp"
+                            android:src="@drawable/ic_clean"
+                            app:tint="@color/gray" />
 
                     </com.balysv.materialripple.MaterialRippleLayout>
 
                 </LinearLayout>
 
-                <RelativeLayout
+                <View
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_3sdp"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:background="@drawable/background_view" />
+
+                <TextView
+                    android:id="@+id/textViewPaint"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingTop="8dp"
-                    app:layout_constraintLeft_toLeftOf="parent"
-                    app:layout_constraintRight_toRightOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
+                    android:layout_gravity="center"
+                    android:fontFamily="@font/font"
+                    android:gravity="center"
+                    android:text="@string/paint"
+                    android:textColor="@color/dark_grey"
+                    android:textSize="@dimen/_11ssp" />
 
-                    <TextView
-                        android:id="@+id/textViewPaint"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerHorizontal="true"
-                        android:fontFamily="@font/font"
-                        android:gravity="center"
-                        android:text="PAINT"
-                        android:textColor="@color/dark_grey"
-                        android:textSize="13sp" />
-
-                    <View
-                        android:layout_width="20dp"
-                        android:layout_height="4dp"
-                        android:layout_below="@id/textViewPaint"
-                        android:layout_centerHorizontal="true"
-                        android:layout_marginTop="5dp"
-                        android:background="@drawable/background_view" />
-
-                </RelativeLayout>
-
-                <com.balysv.materialripple.MaterialRippleLayout
-                    style="@style/RippleStyleWhite"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
+                <LinearLayout
+                    android:id="@+id/layout_end_pain"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:orientation="horizontal"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
 
-                    <ImageView
-                        android:id="@+id/imageViewSavePaint"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:onClick="onClick"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_round_check"
-                        app:tint="@color/dark_grey" />
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        style="@style/RippleStyleWhite"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp">
 
-                </com.balysv.materialripple.MaterialRippleLayout>
+                        <ImageView
+                            android:id="@+id/image_view_undo"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
+                            android:onClick="onClick"
+                            android:padding="@dimen/_9sdp"
+                            android:src="@drawable/ic_undo"
+                            app:tint="@color/gray" />
+                    </com.balysv.materialripple.MaterialRippleLayout>
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        style="@style/RippleStyleWhite"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:layout_gravity="end"
+                        android:layout_marginStart="@dimen/_8sdp"
+                        android:layout_marginEnd="@dimen/_8sdp">
 
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/constraintLayoutSeekbar"
+                        <ImageView
+                            android:id="@+id/image_view_redo"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
+                            android:onClick="onClick"
+                            android:padding="@dimen/_9sdp"
+                            android:src="@drawable/ic_redo"
+                            app:tint="@color/gray" />
+
+                    </com.balysv.materialripple.MaterialRippleLayout>
+
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        style="@style/RippleStyleWhite"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:layout_marginEnd="@dimen/_5sdp"
+                        android:elevation="@dimen/_5sdp">
+
+                        <ImageView
+                            android:id="@+id/imageViewSavePaint"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
+                            android:onClick="onClick"
+                            android:padding="@dimen/_5sdp"
+                            android:src="@drawable/ic_round_check"
+                            app:tint="@color/dark_grey" />
+
+                    </com.balysv.materialripple.MaterialRippleLayout>
+                </LinearLayout>
+            </FrameLayout>
+
+            <LinearLayout
+                android:id="@+id/linearLayoutPaintBrush"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/icon_bg_color"
-                app:layout_constraintBottom_toBottomOf="parent">
+                android:layout_height="@dimen/_40sdp"
+                android:layout_marginBottom="@dimen/_8sdp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/_8sdp"
+                app:layout_constraintBottom_toTopOf="@id/recyclerViewColorPaint">
+
+                <TextView
+                    android:id="@+id/textViewTitleBrush"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/background_card"
+                    android:backgroundTint="#353535"
+                    android:fontFamily="@font/font"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/_8sdp"
+                    android:paddingVertical="@dimen/_2sdp"
+                    android:text="@string/size"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_11ssp" />
 
                 <RelativeLayout
-                    android:id="@+id/constraitLayoutBrush"
-                    android:layout_width="match_parent"
-                    android:layout_height="40dp"
-                    android:layout_marginBottom="15dp"
-                    android:orientation="vertical"
-                    app:layout_constraintBottom_toTopOf="@+id/linearLayoutRecycler">
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
 
-                    <LinearLayout
-                        android:id="@+id/linearLayoutPaintBrush"
+                    <SeekBar
+                        android:id="@+id/seekbarBrushSize"
                         android:layout_width="match_parent"
-                        android:layout_height="50dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingStart="10dp"
-                        android:paddingEnd="10dp">
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:background="@null"
+                        android:max="90"
+                        android:progressDrawable="@drawable/progress_drawable"
+                        android:splitTrack="false"
+                        android:thumb="@drawable/progress_thumb" />
 
-                        <TextView
-                            android:id="@+id/textViewTitleBrush"
-                            android:layout_width="wrap_content"
-                            android:layout_height="30dp"
-                            android:background="@drawable/background_card"
-                            android:backgroundTint="#353535"
-                            android:fontFamily="@font/font"
-                            android:gravity="center"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="10dp"
-                            android:text="Size"
-                            android:textColor="@color/white"
-                            android:textSize="14sp" />
-
-
-                        <RelativeLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1">
-
-                            <SeekBar
-                                android:id="@+id/seekbarBrushSize"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="5dp"
-                                android:background="@null"
-                                android:max="90"
-                                android:progressDrawable="@drawable/progress_drawable"
-                                android:splitTrack="false"
-                                android:thumb="@drawable/progress_thumb" />
-
-                            <SeekBar
-                                android:id="@+id/seekbarOpacitySize"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="5dp"
-                                android:background="@null"
-                                android:max="100"
-                                android:progressDrawable="@drawable/progress_drawable"
-                                android:splitTrack="false"
-                                android:thumb="@drawable/progress_thumb"
-                                android:visibility="gone" />
-
-                            <SeekBar
-                                android:id="@+id/seekbarEraserSize"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="5dp"
-                                android:background="@null"
-                                android:max="100"
-                                android:progressDrawable="@drawable/progress_drawable"
-                                android:splitTrack="false"
-                                android:thumb="@drawable/progress_thumb"
-                                android:visibility="gone" />
-
-                        </RelativeLayout>
-
-                        <RelativeLayout
-                            android:layout_width="30dp"
-                            android:layout_height="wrap_content">
-
-                            <TextView
-                                android:id="@+id/seekbarBrushValue"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_centerInParent="true"
-                                android:fontFamily="@font/font"
-                                android:gravity="center"
-                                android:text="0"
-                                android:textColor="@color/dark_grey"
-                                android:textSize="14sp" />
-
-                            <TextView
-                                android:id="@+id/seekbarOpacityValue"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_centerInParent="true"
-                                android:fontFamily="@font/font"
-                                android:gravity="center"
-                                android:text="0"
-                                android:textColor="@color/dark_grey"
-                                android:textSize="14sp"
-                                android:visibility="gone" />
-
-                            <TextView
-                                android:id="@+id/seekbarEraserValue"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_centerInParent="true"
-                                android:fontFamily="@font/font"
-                                android:gravity="center"
-                                android:text="0"
-                                android:textColor="@color/dark_grey"
-                                android:textSize="14sp"
-                                android:visibility="gone" />
-
-
-                        </RelativeLayout>
-                    </LinearLayout>
-
-                </RelativeLayout>
-
-                <RelativeLayout
-                    android:id="@+id/linearLayoutRecycler"
-                    android:layout_width="match_parent"
-                    android:layout_height="65dp"
-                    app:layout_constraintBottom_toBottomOf="parent">
-
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/recyclerViewColorPaint"
+                    <SeekBar
+                        android:id="@+id/seekbarOpacitySize"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_centerVertical="true"
-                        android:orientation="horizontal"
-                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:background="@null"
+                        android:max="100"
+                        android:progressDrawable="@drawable/progress_drawable"
+                        android:splitTrack="false"
+                        android:thumb="@drawable/progress_thumb"
+                        android:visibility="gone" />
 
-                    <RelativeLayout
-                        android:id="@+id/viewPaint"
+                    <SeekBar
+                        android:id="@+id/seekbarEraserSize"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:background="#A6171717"
-                        android:clickable="true"
-                        android:focusable="true"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:background="@null"
+                        android:max="100"
+                        android:progressDrawable="@drawable/progress_drawable"
+                        android:splitTrack="false"
+                        android:thumb="@drawable/progress_thumb"
                         android:visibility="gone" />
 
                 </RelativeLayout>
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                <FrameLayout
+                    android:layout_width="@dimen/_25sdp"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:id="@+id/seekbarBrushValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:fontFamily="@font/font"
+                        android:gravity="center"
+                        android:text="0"
+                        android:textColor="@color/dark_grey"
+                        android:textSize="@dimen/_11ssp" />
+
+                    <TextView
+                        android:id="@+id/seekbarOpacityValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:fontFamily="@font/font"
+                        android:gravity="center"
+                        android:text="0"
+                        android:textColor="@color/dark_grey"
+                        android:textSize="@dimen/_11ssp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/seekbarEraserValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:fontFamily="@font/font"
+                        android:gravity="center"
+                        android:text="0"
+                        android:textColor="@color/dark_grey"
+                        android:textSize="@dimen/_11ssp"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerViewColorPaint"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_40sdp"
+                android:orientation="horizontal"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+            <View
+                android:id="@+id/viewPaint"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_40sdp"
+                android:background="#A6171717"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="@id/recyclerViewColorPaint" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
+
         <!--Neon-->
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/constraintLayoutNeonTool"
-            android:layout_width="match_parent"
-            android:layout_height="35dp"
-            android:layout_marginBottom="5dp"
-            android:visibility="gone"
-            app:layout_constraintBottom_toTopOf="@+id/constraintLayoutNeon">
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="180dp"
-                android:layout_height="35dp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
-
-                <com.balysv.materialripple.MaterialRippleLayout
-                    style="@style/RippleStyleWhite"
-                    android:layout_width="35dp"
-                    android:layout_height="35dp"
-                    android:background="@drawable/background_flip"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent">
-
-                    <ImageView
-                        android:id="@+id/image_view_undo_neon"
-                        android:layout_width="35dp"
-                        android:layout_height="35dp"
-                        android:onClick="onClick"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_undo"
-                        app:tint="@color/dark_grey" />
-
-                </com.balysv.materialripple.MaterialRippleLayout>
-
-                <com.balysv.materialripple.MaterialRippleLayout
-                    style="@style/RippleStyleWhite"
-                    android:layout_width="35dp"
-                    android:layout_height="35dp"
-                    android:layout_marginStart="15dp"
-                    android:layout_marginEnd="15dp"
-                    android:background="@drawable/background_flip"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent">
-
-                    <ImageView
-                        android:id="@+id/image_view_clean_neon"
-                        android:layout_width="35dp"
-                        android:layout_height="35dp"
-                        android:onClick="onClick"
-                        android:padding="10dp"
-                        android:src="@drawable/ic_clean"
-                        app:tint="@color/dark_grey" />
-
-                </com.balysv.materialripple.MaterialRippleLayout>
-
-                <com.balysv.materialripple.MaterialRippleLayout
-                    style="@style/RippleStyleWhite"
-                    android:layout_width="35dp"
-                    android:layout_height="35dp"
-                    android:background="@drawable/background_flip"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent">
-
-                    <ImageView
-                        android:id="@+id/image_view_redo_neon"
-                        android:layout_width="35dp"
-                        android:layout_height="35dp"
-                        android:onClick="onClick"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_redo"
-                        app:tint="@color/dark_grey" />
-
-                </com.balysv.materialripple.MaterialRippleLayout>
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/constraintLayoutNeon"
             android:layout_width="match_parent"
@@ -1533,315 +1400,252 @@
             android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent">
 
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <FrameLayout
                 android:id="@+id/constraint_layout_confirm_neon"
                 android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:layout_marginBottom="10dp"
-                app:layout_constraintBottom_toTopOf="@+id/constraintLayoutNeons">
+                android:layout_height="@dimen/_30sdp"
+                android:layout_marginBottom="@dimen/_8sdp"
+                app:layout_constraintBottom_toTopOf="@id/linearLayoutNeonBrush">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
-                    android:orientation="horizontal"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
+                    android:layout_gravity="start"
+                    android:orientation="horizontal">
 
                     <com.balysv.materialripple.MaterialRippleLayout
                         style="@style/RippleStyleWhite"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp">
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp">
 
                         <ImageView
                             android:id="@+id/imageViewSizeNeon"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
                             android:onClick="onClick"
-                            android:padding="9dp"
+                            android:padding="@dimen/_6sdp"
                             android:src="@drawable/ic_brush_select" />
 
                     </com.balysv.materialripple.MaterialRippleLayout>
 
                     <com.balysv.materialripple.MaterialRippleLayout
                         style="@style/RippleStyleWhite"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp"
                         android:layout_marginStart="1dp"
                         android:layout_marginEnd="1dp">
 
                         <ImageView
                             android:id="@+id/imageViewEraserNeon"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
                             android:onClick="onClick"
-                            android:padding="10dp"
+                            android:padding="@dimen/_7sdp"
                             android:src="@drawable/ic_eraser" />
+
+                    </com.balysv.materialripple.MaterialRippleLayout>
+
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        style="@style/RippleStyleWhite"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:layout_marginHorizontal="1dp">
+
+                        <ImageView
+                            android:id="@+id/image_view_clean_neon"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
+                            android:onClick="onClick"
+                            android:padding="@dimen/_9sdp"
+                            android:src="@drawable/ic_clean"
+                            app:tint="@color/gray" />
 
                     </com.balysv.materialripple.MaterialRippleLayout>
 
                 </LinearLayout>
 
-                <RelativeLayout
+                <View
+                    android:layout_width="@dimen/_15sdp"
+                    android:layout_height="@dimen/_3sdp"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:background="@drawable/background_view" />
+
+                <TextView
+                    android:id="@+id/textViewNeon"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingTop="8dp"
-                    app:layout_constraintLeft_toLeftOf="parent"
-                    app:layout_constraintRight_toRightOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
+                    android:layout_gravity="center"
+                    android:fontFamily="@font/font"
+                    android:gravity="center"
+                    android:text="@string/neon"
+                    android:textColor="@color/dark_grey"
+                    android:textSize="@dimen/_11ssp" />
 
-                    <TextView
-                        android:id="@+id/textViewNeon"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerHorizontal="true"
-                        android:fontFamily="@font/font"
-                        android:gravity="center"
-                        android:text="NEON"
-                        android:textColor="@color/dark_grey"
-                        android:textSize="13sp" />
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="end"
+                    android:orientation="horizontal">
 
-                    <View
-                        android:layout_width="20dp"
-                        android:layout_height="4dp"
-                        android:layout_below="@id/textViewNeon"
-                        android:layout_centerHorizontal="true"
-                        android:layout_marginTop="5dp"
-                        android:background="@drawable/background_view" />
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        style="@style/RippleStyleWhite"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp">
 
-                </RelativeLayout>
+                        <ImageView
+                            android:id="@+id/image_view_undo_neon"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
+                            android:onClick="onClick"
+                            android:padding="@dimen/_9sdp"
+                            android:src="@drawable/ic_undo"
+                            app:tint="@color/gray" />
 
-                <com.balysv.materialripple.MaterialRippleLayout
-                    style="@style/RippleStyleWhite"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
+                    </com.balysv.materialripple.MaterialRippleLayout>
 
-                    <ImageView
-                        android:id="@+id/imageViewSaveNeon"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:onClick="onClick"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_round_check"
-                        app:tint="@color/dark_grey" />
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        style="@style/RippleStyleWhite"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:layout_marginHorizontal="@dimen/_8sdp">
 
-                </com.balysv.materialripple.MaterialRippleLayout>
+                        <ImageView
+                            android:id="@+id/image_view_redo_neon"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
+                            android:onClick="onClick"
+                            android:padding="@dimen/_9sdp"
+                            android:src="@drawable/ic_redo"
+                            app:tint="@color/gray" />
+                    </com.balysv.materialripple.MaterialRippleLayout>
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        style="@style/RippleStyleWhite"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp">
 
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/constraintLayoutNeons"
+                        <ImageView
+                            android:id="@+id/imageViewSaveNeon"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
+                            android:elevation="@dimen/_5sdp"
+                            android:onClick="onClick"
+                            android:padding="@dimen/_5sdp"
+                            android:src="@drawable/ic_round_check"
+                            app:tint="@color/dark_grey" />
+                    </com.balysv.materialripple.MaterialRippleLayout>
+                </LinearLayout>
+            </FrameLayout>
+
+            <LinearLayout
+                android:id="@+id/linearLayoutNeonBrush"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/icon_bg_color"
-                app:layout_constraintBottom_toBottomOf="parent">
+                android:layout_height="@dimen/_40sdp"
+                android:layout_marginBottom="@dimen/_8sdp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/_8sdp"
+                app:layout_constraintBottom_toTopOf="@id/recyclerViewColorNeon">
 
-                <RelativeLayout
-                    android:id="@+id/constraitLayoutNeon"
-                    android:layout_width="match_parent"
-                    android:layout_height="40dp"
-                    android:layout_marginBottom="15dp"
-                    android:orientation="vertical"
-                    app:layout_constraintBottom_toTopOf="@+id/linearLayoutRecyclerNeon">
+                <TextView
+                    android:id="@+id/textViewTitleNeon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/background_card"
+                    android:backgroundTint="#353535"
+                    android:fontFamily="@font/font"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/_8sdp"
+                    android:paddingVertical="@dimen/_2sdp"
+                    android:text="@string/size"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_11ssp" />
 
-                    <LinearLayout
-                        android:id="@+id/linearLayoutNeonBrush"
-                        android:layout_width="match_parent"
-                        android:layout_height="50dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingStart="10dp"
-                        android:paddingEnd="10dp">
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
 
-                        <TextView
-                            android:id="@+id/textViewTitleNeon"
-                            android:layout_width="wrap_content"
-                            android:layout_height="30dp"
-                            android:background="@drawable/background_card"
-                            android:backgroundTint="#353535"
-                            android:fontFamily="@font/font"
-                            android:gravity="center"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="10dp"
-                            android:text="Size"
-                            android:textColor="@color/white"
-                            android:textSize="14sp" />
-
-
-                        <RelativeLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1">
-
-                            <SeekBar
-                                android:id="@+id/seekbarNeonSize"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="5dp"
-                                android:background="@null"
-                                android:max="90"
-                                android:progressDrawable="@drawable/progress_drawable"
-                                android:splitTrack="false"
-                                android:thumb="@drawable/progress_thumb" />
-
-                            <SeekBar
-                                android:id="@+id/seekbarNeonEraser"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="5dp"
-                                android:background="@null"
-                                android:max="100"
-                                android:progressDrawable="@drawable/progress_drawable"
-                                android:splitTrack="false"
-                                android:thumb="@drawable/progress_thumb"
-                                android:visibility="gone" />
-
-                        </RelativeLayout>
-
-                        <RelativeLayout
-                            android:layout_width="30dp"
-                            android:layout_height="wrap_content">
-
-                            <TextView
-                                android:id="@+id/seekbarNeonValue"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_centerInParent="true"
-                                android:fontFamily="@font/font"
-                                android:gravity="center"
-                                android:text="0"
-                                android:textColor="@color/dark_grey"
-                                android:textSize="14sp" />
-
-                            <TextView
-                                android:id="@+id/seekbarEraserNeon"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_centerInParent="true"
-                                android:fontFamily="@font/font"
-                                android:gravity="center"
-                                android:text="0"
-                                android:textColor="@color/dark_grey"
-                                android:textSize="14sp"
-                                android:visibility="gone" />
-
-
-                        </RelativeLayout>
-                    </LinearLayout>
-
-                </RelativeLayout>
-
-                <RelativeLayout
-                    android:id="@+id/linearLayoutRecyclerNeon"
-                    android:layout_width="match_parent"
-                    android:layout_height="65dp"
-                    app:layout_constraintBottom_toBottomOf="parent">
-
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/recyclerViewColorNeon"
+                    <SeekBar
+                        android:id="@+id/seekbarNeonSize"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:orientation="horizontal"
-                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+                        android:layout_marginStart="5dp"
+                        android:background="@null"
+                        android:max="90"
+                        android:progressDrawable="@drawable/progress_drawable"
+                        android:splitTrack="false"
+                        android:thumb="@drawable/progress_thumb" />
 
-                    <RelativeLayout
-                        android:id="@+id/viewNeon"
+                    <SeekBar
+                        android:id="@+id/seekbarNeonEraser"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:background="#A6171717"
-                        android:clickable="true"
-                        android:focusable="true"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:background="@null"
+                        android:max="100"
+                        android:progressDrawable="@drawable/progress_drawable"
+                        android:splitTrack="false"
+                        android:thumb="@drawable/progress_thumb"
                         android:visibility="gone" />
 
-                </RelativeLayout>
+                </FrameLayout>
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                <FrameLayout
+                    android:layout_width="@dimen/_25sdp"
+                    android:layout_height="wrap_content">
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
-        <!--Magic-->
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/constraintLayoutMagicTool"
-            android:layout_width="match_parent"
-            android:layout_height="35dp"
-            android:layout_marginBottom="5dp"
-            android:visibility="gone"
-            app:layout_constraintBottom_toTopOf="@+id/constraintLayoutMagic">
+                    <TextView
+                        android:id="@+id/seekbarNeonValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:fontFamily="@font/font"
+                        android:gravity="center"
+                        android:text="0"
+                        android:textColor="@color/dark_grey"
+                        android:textSize="@dimen/_11ssp" />
 
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="180dp"
-                android:layout_height="35dp"
+                    <TextView
+                        android:id="@+id/seekbarEraserNeon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:fontFamily="@font/font"
+                        android:gravity="center"
+                        android:text="0"
+                        android:textColor="@color/dark_grey"
+                        android:textSize="@dimen/_11ssp"
+                        android:visibility="gone" />
+
+                </FrameLayout>
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerViewColorNeon"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:orientation="horizontal"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
+                tools:itemCount="15"
+                tools:listitem="@layout/item_paint" />
 
-                <com.balysv.materialripple.MaterialRippleLayout
-                    style="@style/RippleStyleWhite"
-                    android:layout_width="35dp"
-                    android:layout_height="35dp"
-                    android:background="@drawable/background_flip"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent">
-
-                    <ImageView
-                        android:id="@+id/image_view_undo_Magic"
-                        android:layout_width="35dp"
-                        android:layout_height="35dp"
-                        android:onClick="onClick"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_undo"
-                        app:tint="@color/dark_grey" />
-
-                </com.balysv.materialripple.MaterialRippleLayout>
-
-                <com.balysv.materialripple.MaterialRippleLayout
-                    style="@style/RippleStyleWhite"
-                    android:layout_width="35dp"
-                    android:layout_height="35dp"
-                    android:layout_marginStart="15dp"
-                    android:layout_marginEnd="15dp"
-                    android:background="@drawable/background_flip"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent">
-
-                    <ImageView
-                        android:id="@+id/image_view_clean_Magic"
-                        android:layout_width="35dp"
-                        android:layout_height="35dp"
-                        android:onClick="onClick"
-                        android:padding="10dp"
-                        android:src="@drawable/ic_clean"
-                        app:tint="@color/dark_grey" />
-
-                </com.balysv.materialripple.MaterialRippleLayout>
-
-                <com.balysv.materialripple.MaterialRippleLayout
-                    style="@style/RippleStyleWhite"
-                    android:layout_width="35dp"
-                    android:layout_height="35dp"
-                    android:background="@drawable/background_flip"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent">
-
-                    <ImageView
-                        android:id="@+id/image_view_redo_Magic"
-                        android:layout_width="35dp"
-                        android:layout_height="35dp"
-                        android:onClick="onClick"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_redo"
-                        app:tint="@color/dark_grey" />
-
-                </com.balysv.materialripple.MaterialRippleLayout>
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
+            <View
+                android:id="@+id/viewNeon"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_40sdp"
+                android:background="#A6171717"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
+        <!--Magic-->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/constraintLayoutMagic"
             android:layout_width="match_parent"
@@ -1851,59 +1655,57 @@
             android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent">
 
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <FrameLayout
                 android:id="@+id/constraint_layout_confirm_Magic"
                 android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:layout_marginBottom="10dp"
-                app:layout_constraintBottom_toTopOf="@+id/constraintLayoutMagicSeekbar">
+                android:layout_height="@dimen/_30sdp"
+                android:layout_marginBottom="@dimen/_8sdp"
+                app:layout_constraintBottom_toTopOf="@id/linearLayoutMagicBrush">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
-                    android:orientation="horizontal"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
+                    android:layout_gravity="start"
+                    android:orientation="horizontal">
 
                     <com.balysv.materialripple.MaterialRippleLayout
                         style="@style/RippleStyleWhite"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent">
 
                         <ImageView
                             android:id="@+id/imageViewSizeMagic"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
                             android:onClick="onClick"
-                            android:padding="9dp"
+                            android:padding="@dimen/_6sdp"
                             android:src="@drawable/ic_brush_select" />
 
                     </com.balysv.materialripple.MaterialRippleLayout>
 
                     <com.balysv.materialripple.MaterialRippleLayout
                         style="@style/RippleStyleWhite"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent">
 
                         <ImageView
                             android:id="@+id/imageViewOpacityMagic"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
                             android:onClick="onClick"
-                            android:padding="12dp"
+                            android:padding="@dimen/_9sdp"
                             android:src="@drawable/ic_opacity" />
 
                     </com.balysv.materialripple.MaterialRippleLayout>
 
                     <com.balysv.materialripple.MaterialRippleLayout
                         style="@style/RippleStyleWhite"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp"
                         android:layout_marginStart="1dp"
                         android:layout_marginEnd="1dp"
                         app:layout_constraintStart_toStartOf="parent"
@@ -1911,219 +1713,243 @@
 
                         <ImageView
                             android:id="@+id/imageViewEraserMagic"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
                             android:onClick="onClick"
-                            android:padding="10dp"
+                            android:padding="@dimen/_7sdp"
                             android:src="@drawable/ic_eraser" />
+
+                    </com.balysv.materialripple.MaterialRippleLayout>
+
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        style="@style/RippleStyleWhite"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:layout_marginStart="1dp"
+                        android:layout_marginEnd="1dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <ImageView
+                            android:id="@+id/image_view_clean_Magic"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
+                            android:onClick="onClick"
+                            android:padding="@dimen/_9sdp"
+                            android:src="@drawable/ic_clean"
+                            app:tint="@color/gray" />
 
                     </com.balysv.materialripple.MaterialRippleLayout>
 
                 </LinearLayout>
 
-                <RelativeLayout
+
+                <TextView
+                    android:id="@+id/textViewMagic"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingTop="8dp"
-                    app:layout_constraintLeft_toLeftOf="parent"
-                    app:layout_constraintRight_toRightOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
+                    android:layout_gravity="center"
+                    android:fontFamily="@font/font"
+                    android:gravity="center"
+                    android:text="MAGIC"
+                    android:textColor="@color/dark_grey"
+                    android:textSize="@dimen/_11ssp" />
 
-                    <TextView
-                        android:id="@+id/textViewMagic"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerHorizontal="true"
-                        android:fontFamily="@font/font"
-                        android:gravity="center"
-                        android:text="MAGIC"
-                        android:textColor="@color/dark_grey"
-                        android:textSize="13sp" />
+                <View
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_3sdp"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:background="@drawable/background_view" />
 
-                    <View
-                        android:layout_width="20dp"
-                        android:layout_height="4dp"
-                        android:layout_below="@id/textViewMagic"
-                        android:layout_centerHorizontal="true"
-                        android:layout_marginTop="5dp"
-                        android:background="@drawable/background_view" />
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="end"
+                    android:orientation="horizontal">
 
-                </RelativeLayout>
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        style="@style/RippleStyleWhite"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp">
 
-                <com.balysv.materialripple.MaterialRippleLayout
-                    style="@style/RippleStyleWhite"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
+                        <ImageView
+                            android:id="@+id/image_view_undo_Magic"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
+                            android:onClick="onClick"
+                            android:padding="@dimen/_9sdp"
+                            android:src="@drawable/ic_undo"
+                            app:tint="@color/gray" />
+                    </com.balysv.materialripple.MaterialRippleLayout>
 
-                    <ImageView
-                        android:id="@+id/imageViewSaveMagic"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:onClick="onClick"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_round_check"
-                        app:tint="@color/dark_grey" />
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        style="@style/RippleStyleWhite"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:layout_marginHorizontal="@dimen/_8sdp">
 
-                </com.balysv.materialripple.MaterialRippleLayout>
+                        <ImageView
+                            android:id="@+id/image_view_redo_Magic"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
+                            android:onClick="onClick"
+                            android:padding="@dimen/_9sdp"
+                            android:src="@drawable/ic_redo"
+                            app:tint="@color/gray" />
+                    </com.balysv.materialripple.MaterialRippleLayout>
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        style="@style/RippleStyleWhite"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:layout_marginEnd="@dimen/_5sdp">
 
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/constraintLayoutMagicSeekbar"
+                        <ImageView
+                            android:id="@+id/imageViewSaveMagic"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
+                            android:elevation="@dimen/_5sdp"
+                            android:onClick="onClick"
+                            android:padding="@dimen/_5sdp"
+                            android:src="@drawable/ic_round_check"
+                            app:tint="@color/dark_grey" />
+
+                    </com.balysv.materialripple.MaterialRippleLayout>
+
+                </LinearLayout>
+
+            </FrameLayout>
+
+            <LinearLayout
+                android:id="@+id/linearLayoutMagicBrush"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/icon_bg_color"
-                app:layout_constraintBottom_toBottomOf="parent">
+                android:layout_height="50dp"
+                android:layout_marginBottom="@dimen/_8sdp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/_8sdp"
+                app:layout_constraintBottom_toTopOf="@id/recyclerViewColorMagic">
 
-                <RelativeLayout
-                    android:id="@+id/constraitLayoutMagis"
-                    android:layout_width="match_parent"
-                    android:layout_height="40dp"
-                    android:layout_marginBottom="15dp"
-                    android:orientation="vertical"
-                    app:layout_constraintBottom_toTopOf="@+id/linearLayoutRecyclerMagic">
+                <TextView
+                    android:id="@+id/textViewTitleMagic"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/background_card"
+                    android:backgroundTint="#353535"
+                    android:fontFamily="@font/font"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/_8sdp"
+                    android:paddingVertical="@dimen/_2sdp"
+                    android:text="@string/size"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_11ssp" />
 
-                    <LinearLayout
-                        android:id="@+id/linearLayoutMagicBrush"
-                        android:layout_width="match_parent"
-                        android:layout_height="50dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingStart="10dp"
-                        android:paddingEnd="10dp">
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
 
-                        <TextView
-                            android:id="@+id/textViewTitleMagic"
-                            android:layout_width="wrap_content"
-                            android:layout_height="30dp"
-                            android:background="@drawable/background_card"
-                            android:backgroundTint="#353535"
-                            android:fontFamily="@font/font"
-                            android:gravity="center"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="10dp"
-                            android:text="Size"
-                            android:textColor="@color/white"
-                            android:textSize="14sp" />
-
-
-                        <RelativeLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1">
-
-                            <SeekBar
-                                android:id="@+id/seekbarMagicSize"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="5dp"
-                                android:background="@null"
-                                android:max="90"
-                                android:progressDrawable="@drawable/progress_drawable"
-                                android:splitTrack="false"
-                                android:thumb="@drawable/progress_thumb" />
-
-                            <SeekBar
-                                android:id="@+id/seekbarOpacityMagic"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="5dp"
-                                android:background="@null"
-                                android:max="100"
-                                android:progressDrawable="@drawable/progress_drawable"
-                                android:splitTrack="false"
-                                android:thumb="@drawable/progress_thumb"
-                                android:visibility="gone" />
-
-                            <SeekBar
-                                android:id="@+id/seekbarEraserMagic"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="5dp"
-                                android:background="@null"
-                                android:max="100"
-                                android:progressDrawable="@drawable/progress_drawable"
-                                android:splitTrack="false"
-                                android:thumb="@drawable/progress_thumb"
-                                android:visibility="gone" />
-
-                        </RelativeLayout>
-
-                        <RelativeLayout
-                            android:layout_width="30dp"
-                            android:layout_height="wrap_content">
-
-                            <TextView
-                                android:id="@+id/seekbarBrushMagicValue"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_centerInParent="true"
-                                android:fontFamily="@font/font"
-                                android:gravity="center"
-                                android:text="0"
-                                android:textColor="@color/dark_grey"
-                                android:textSize="14sp" />
-
-                            <TextView
-                                android:id="@+id/seekbarOpacityMagicValue"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_centerInParent="true"
-                                android:fontFamily="@font/font"
-                                android:gravity="center"
-                                android:text="0"
-                                android:textColor="@color/dark_grey"
-                                android:textSize="14sp"
-                                android:visibility="gone" />
-
-                            <TextView
-                                android:id="@+id/seekbarEraserMagicValue"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_centerInParent="true"
-                                android:fontFamily="@font/font"
-                                android:gravity="center"
-                                android:text="0"
-                                android:textColor="@color/dark_grey"
-                                android:textSize="14sp"
-                                android:visibility="gone" />
-
-
-                        </RelativeLayout>
-                    </LinearLayout>
-
-                </RelativeLayout>
-
-                <RelativeLayout
-                    android:id="@+id/linearLayoutRecyclerMagic"
-                    android:layout_width="match_parent"
-                    android:layout_height="65dp"
-                    app:layout_constraintBottom_toBottomOf="parent">
-
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/recyclerViewColorMagic"
+                    <SeekBar
+                        android:id="@+id/seekbarMagicSize"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:orientation="horizontal"
-                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+                        android:layout_marginStart="5dp"
+                        android:background="@null"
+                        android:max="90"
+                        android:progressDrawable="@drawable/progress_drawable"
+                        android:splitTrack="false"
+                        android:thumb="@drawable/progress_thumb" />
 
-                    <RelativeLayout
-                        android:id="@+id/viewMagic"
+                    <SeekBar
+                        android:id="@+id/seekbarOpacityMagic"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:background="#A6171717"
-                        android:clickable="true"
-                        android:focusable="true"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:background="@null"
+                        android:max="100"
+                        android:progressDrawable="@drawable/progress_drawable"
+                        android:splitTrack="false"
+                        android:thumb="@drawable/progress_thumb"
                         android:visibility="gone" />
 
-                </RelativeLayout>
+                    <SeekBar
+                        android:id="@+id/seekbarEraserMagic"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:background="@null"
+                        android:max="100"
+                        android:progressDrawable="@drawable/progress_drawable"
+                        android:splitTrack="false"
+                        android:thumb="@drawable/progress_thumb"
+                        android:visibility="gone" />
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                </FrameLayout>
+
+                <FrameLayout
+                    android:layout_width="30dp"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:id="@+id/seekbarBrushMagicValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:fontFamily="@font/font"
+                        android:gravity="center"
+                        android:text="0"
+                        android:textColor="@color/dark_grey"
+                        android:textSize="@dimen/_11ssp" />
+
+                    <TextView
+                        android:id="@+id/seekbarOpacityMagicValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:fontFamily="@font/font"
+                        android:gravity="center"
+                        android:text="0"
+                        android:textColor="@color/dark_grey"
+                        android:textSize="@dimen/_11ssp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/seekbarEraserMagicValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:fontFamily="@font/font"
+                        android:gravity="center"
+                        android:text="0"
+                        android:textColor="@color/dark_grey"
+                        android:textSize="@dimen/_11ssp"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerViewColorMagic"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:orientation="horizontal"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintBottom_toBottomOf="parent"
+                tools:listitem="@layout/item_brush" />
+
+            <View
+                android:id="@+id/viewMagic"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_50sdp"
+                android:background="#A6171717"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
+
         <!--Text-->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/constraint_layout_confirm_text"
@@ -2142,13 +1968,13 @@
                 <RelativeLayout
                     android:id="@+id/relative_layout_add_text"
                     android:layout_width="100dp"
-                    android:layout_height="40dp"
+                    android:layout_height="@dimen/_30sdp"
                     android:background="@drawable/background_card"
                     android:backgroundTint="@color/icon_active_color"
                     android:clickable="true"
                     android:focusable="true"
-                    android:paddingStart="10dp"
-                    android:paddingEnd="10dp"
+                    android:paddingStart="@dimen/_8sdp"
+                    android:paddingEnd="@dimen/_8sdp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"

@@ -258,5 +258,8 @@
     <!-- video maker -->
     <string name="video_not_create_yet">Video not create yet</string>
     <string name="internal_storage">Internal Storage</string>
+    <string name="paint">PAINT</string>
+    <string name="neon">NEON</string>
+    <string name="size">Size</string>
 
 </resources>

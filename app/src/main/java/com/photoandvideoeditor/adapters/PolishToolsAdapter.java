@@ -1,5 +1,7 @@
 package com.photoandvideoeditor.adapters;
 
+import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,6 +24,8 @@ public class PolishToolsAdapter extends RecyclerView.Adapter<PolishToolsAdapter.
     public OnQuShotItemSelected onQuShotItemSelected;
     public List<ModuleModel> toolModelArrayList = new ArrayList<>();
     public int selectedIndex = -1;
+    private Boolean clickFlag = false;
+    private Handler handler = new Handler(Looper.getMainLooper());
 
     public PolishToolsAdapter(OnQuShotItemSelected onItemSelected) {
         this.onQuShotItemSelected = onItemSelected;
@@ -97,6 +101,10 @@ public class PolishToolsAdapter extends RecyclerView.Adapter<PolishToolsAdapter.
             this.text_view_tool_name = view.findViewById(R.id.text_view_tool_name);
             this.relative_layout_wrapper_tool = view.findViewById(R.id.relative_layout_wrapper_tool);
             this.relative_layout_wrapper_tool.setOnClickListener(view1 -> {
+                if (clickFlag) return;
+                clickFlag = true;
+                handler.postDelayed(() -> clickFlag = false, 1_000);
+
                 PolishToolsAdapter.this.selectedIndex = ViewHolder.this.getLayoutPosition();
                 PolishToolsAdapter.this.onQuShotItemSelected.onQuShotToolSelected((PolishToolsAdapter.this.toolModelArrayList.get(ViewHolder.this.getLayoutPosition())).toolType);
                 PolishToolsAdapter.this.notifyDataSetChanged();

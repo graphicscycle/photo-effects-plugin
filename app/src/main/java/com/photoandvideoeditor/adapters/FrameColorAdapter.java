@@ -5,6 +5,7 @@ import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
@@ -63,7 +64,7 @@ public class FrameColorAdapter extends RecyclerView.Adapter<FrameColorAdapter.Vi
 
         public View squareView;
         ImageView viewSelected;
-        public ConstraintLayout wrapSquareView;
+        public FrameLayout wrapSquareView;
 
         public ViewHolder(View view) {
             super(view);

@@ -15,6 +15,8 @@ import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.MediaStore;
 import android.util.Log;
 import android.view.Display;
@@ -78,6 +80,7 @@ import com.photoandvideoeditor.assets.StickerFileAsset;
 import com.photoandvideoeditor.constants.StoreManager;
 import com.photoandvideoeditor.draw.DrawModel;
 import com.photoandvideoeditor.draw.Drawing;
+import com.photoandvideoeditor.eraser.StickerEraseActivity;
 import com.photoandvideoeditor.event.AlignHorizontallyEvent;
 import com.photoandvideoeditor.event.DeleteIconEvent;
 import com.photoandvideoeditor.event.EditTextIconEvent;
@@ -122,6 +125,7 @@ import com.photoandvideoeditor.polish.PolishView;
 import com.photoandvideoeditor.preference.Preference;
 import com.photoandvideoeditor.sticker.DrawableSticker;
 import com.photoandvideoeditor.sticker.Sticker;
+import com.photoandvideoeditor.support.Constants;
 import com.photoandvideoeditor.utils.BitmapTransfer;
 import com.photoandvideoeditor.utils.DegreeSeekBar;
 import com.photoandvideoeditor.utils.FilterUtils;
@@ -184,6 +188,9 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
     // QuShot
     public PolishEditor polishEditor;
     public PolishView polishView;
+    private Boolean clickFlag = false;
+
+    private Handler handler = new Handler(Looper.getMainLooper());
 
     // BitmapStickerIcon
     PolishStickerIcons polishStickerIconClose;
@@ -220,11 +227,11 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
     private ConstraintLayout constraintLayoutBurn;
     private ConstraintLayout constraintLayoutConfirmCompareBurn;
     private ConstraintLayout constraintLayoutPaint;
-    private FrameLayout constraintLayoutPaintTool;
+//    private FrameLayout constraintLayoutPaintTool;
     private ConstraintLayout constraintLayoutNeon;
-    private ConstraintLayout constraintLayoutNeonTool;
+//    private ConstraintLayout constraintLayoutNeonTool;
     private ConstraintLayout constraintLayoutMagic;
-    private ConstraintLayout constraintLayoutMagicTool;
+//    private ConstraintLayout constraintLayoutMagicTool;
     public ConstraintLayout constraintLayoutFilter;
     private ConstraintLayout constraintLayoutSticker;
     private ConstraintLayout constraintLayoutAddText;
@@ -312,9 +319,9 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
     private SeekBar seekBarMagicEraser;
 
 
-    private RelativeLayout relativeLayoutPaint;
-    private RelativeLayout relativeLayoutNeon;
-    private RelativeLayout relativeLayoutMagic;
+    private View relativeLayoutPaint;
+    private View relativeLayoutNeon;
+    private View relativeLayoutMagic;
 
     public RecyclerView recycler_view_overlay_effect;
     public RecyclerView recycler_view_color_effect;
@@ -376,7 +383,7 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
             //init Ads
 //            MobileAds.initialize(EditorActivity.this, (OnInitializationCompleteListener) initializationStatus -> {
 //            });
-            if(HomeActivity.mInterstitialAd == null) {
+            if (HomeActivity.mInterstitialAd == null) {
                 initInterstitialAd();
             }
             adView = findViewById(R.id.adView);
@@ -395,6 +402,7 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
     @Override
     public void onDestroy() {
         super.onDestroy();
+        this.handler.removeCallbacksAndMessages(null);
     }
 
     public void onPause() {
@@ -505,13 +513,13 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
         this.redo = findViewById(R.id.redo);
         this.undo = findViewById(R.id.undo);
         this.constraintLayoutPaint = findViewById(R.id.constraintLayoutPaint);
-        this.constraintLayoutPaintTool = findViewById(R.id.constraintLayoutPaintTool);
+//        this.constraintLayoutPaintTool = findViewById(R.id.constraintLayoutPaintTool);
         this.recyclerViewPaintListColor = findViewById(R.id.recyclerViewColorPaint);
         this.recyclerViewMagicListColor = findViewById(R.id.recyclerViewColorMagic);
         this.constraintLayoutMagic = findViewById(R.id.constraintLayoutMagic);
-        this.constraintLayoutMagicTool = findViewById(R.id.constraintLayoutMagicTool);
+//        this.constraintLayoutMagicTool = findViewById(R.id.constraintLayoutMagicTool);
         this.constraintLayoutNeon = findViewById(R.id.constraintLayoutNeon);
-        this.constraintLayoutNeonTool = findViewById(R.id.constraintLayoutNeonTool);
+//        this.constraintLayoutNeonTool = findViewById(R.id.constraintLayoutNeonTool);
         this.recyclerViewNeonListColor = findViewById(R.id.recyclerViewColorNeon);
         this.imageViewUndoPaint = findViewById(R.id.image_view_undo);
         this.imageViewUndoPaint.setVisibility(View.GONE);
@@ -543,14 +551,12 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
         this.imageViewCompareFilter.setOnTouchListener(this.onTouchListener);
         this.imageViewCompareFilter.setVisibility(View.GONE);
         this.imageViewCompareOverlay = findViewById(R.id.image_view_compare_overlay);
-        this.imageViewCompareOverlay.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Bitmap newBitmap = flipBitmap(EditorActivity.this.polishView.getCurrentBitmap(), false);
-                EditorActivity.this.polishView.setImageSource(newBitmap);
-            }
-        });
-//        this.imageViewCompareOverlay.setOnTouchListener(this.onTouchListener);
+        this.imageViewCompareOverlay.setOnTouchListener(this.onTouchListener);
+
+        // mirror code
+        // Bitmap newBitmap = flipBitmap(EditorActivity.this.polishView.getCurrentBitmap(), false);
+        // EditorActivity.this.polishView.setImageSource(newBitmap);
+
         this.imageViewCompareOverlay.setVisibility(View.GONE);
         this.relativeLayoutAddText = findViewById(R.id.relative_layout_add_text);
     }
@@ -1520,7 +1526,7 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
                     imageViewUndoPaint.setVisibility(View.GONE);
                     imageViewRedoPaint.setVisibility(View.GONE);
                     imageViewCleanPaint.setVisibility(View.GONE);
-                    this.constraintLayoutPaintTool.setVisibility(View.GONE);
+//                    this.constraintLayoutPaintTool.setVisibility(View.GONE);
                     this.constraintLayoutSave.setVisibility(View.VISIBLE);
                     viewSlideUp(recyclerViewTools);
                     viewSlideUp(gray_line);
@@ -1544,7 +1550,7 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
                     viewSlideUp(recyclerViewTools);
                     viewSlideUp(gray_line);
                     viewSlideDown(constraintLayoutMagic);
-                    this.constraintLayoutMagicTool.setVisibility(View.GONE);
+//                    this.constraintLayoutMagicTool.setVisibility(View.GONE);
                     this.constraintLayoutSave.setVisibility(View.VISIBLE);
                     setGuideLine();
                     polishView.setImageSource(polishEditor.getBrushDrawingView().getDrawBitmap(polishView.getCurrentBitmap()));
@@ -1561,7 +1567,7 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
                     polishEditor.setBrushDrawingMode(false);
                     imageViewUndoNeon.setVisibility(View.GONE);
                     imageViewRedoNeon.setVisibility(View.GONE);
-                    this.constraintLayoutNeonTool.setVisibility(View.GONE);
+//                    this.constraintLayoutNeonTool.setVisibility(View.GONE);
                     this.constraintLayoutSave.setVisibility(View.VISIBLE);
                     viewSlideUp(recyclerViewTools);
                     viewSlideUp(gray_line);
@@ -1659,7 +1665,7 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
         this.textEditor = new TextFragment.TextEditor() {
             public void onDone(PolishText polishText, int mTextAlign) {
                 EditorActivity.this.polishView.addSticker(
-                        new PolishTextView(EditorActivity.this.getApplicationContext(),polishText),
+                        new PolishTextView(EditorActivity.this.getApplicationContext(), polishText),
                         mTextAlign
                 );
             }
@@ -1792,14 +1798,22 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
                 dripFlag = 22;
                 this.constraintLayoutEffects.setVisibility(View.GONE);
                 goneLayout();
-                new dripEffect().execute();
-                break;
+//                new dripEffect().execute();
+                StickerEraseActivity.b = mainBitmap;
+                Intent intent = new Intent(this, StickerEraseActivity.class);
+                intent.putExtra(Constants.KEY_OPEN_FROM, Constants.KEY_OPEN_FROM_MAIN);
+                startActivityForResult(intent, 1024);
 
+                break;
         }
         this.polishView.setHandlingSticker(null);
     }
 
     public void onQuShotEffectToolSelected(Module module) {
+        if (clickFlag) return;
+        clickFlag = true;
+        handler.postDelayed(() -> clickFlag = false, 1_000);
+
         this.moduleToolsId = module;
         switch (module) {
             case OVERLAY:
@@ -1857,6 +1871,10 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
     }
 
     public void onQuShotSQToolSelected(Module module) {
+        if (clickFlag) return;
+        clickFlag = true;
+        handler.postDelayed(() -> clickFlag = false, 1_000);
+
         this.moduleToolsId = module;
         switch (module) {
             case SPLASH_BG:
@@ -1884,6 +1902,10 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
     }
 
     public void onQuShotDrawToolSelected(Module module) {
+        if (clickFlag) return;
+        clickFlag = true;
+        handler.postDelayed(() -> clickFlag = false, 1_000);
+
         this.moduleToolsId = module;
         ConstraintSet constraintSet;
         switch (module) {
@@ -1896,7 +1918,7 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
                 //this.constraintLayoutDraw.setVisibility(View.GONE);
                 this.constraintLayoutSave.setVisibility(View.GONE);
                 EditorActivity.this.constraintLayoutPaint.setVisibility(View.VISIBLE);
-                this.constraintLayoutPaintTool.setVisibility(View.VISIBLE);
+//                this.constraintLayoutPaintTool.setVisibility(View.VISIBLE);
                 this.polishEditor.clearBrushAllViews();
                 this.polishEditor.setBrushDrawingMode(false);
                 setGoneSave();
@@ -1920,7 +1942,7 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
                 this.polishEditor.setBrushDrawingMode(true);
                 this.recyclerViewTools.setVisibility(View.GONE);
                 this.gray_line.setVisibility(View.GONE);
-                this.constraintLayoutNeonTool.setVisibility(View.VISIBLE);
+//                this.constraintLayoutNeonTool.setVisibility(View.VISIBLE);
                 //this.constraintLayoutDraw.setVisibility(View.GONE);
                 EditorActivity.this.constraintLayoutSave.setVisibility(View.GONE);
                 EditorActivity.this.constraintLayoutNeon.setVisibility(View.VISIBLE);
@@ -1944,7 +1966,7 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
                 this.gray_line.setVisibility(View.GONE);
                 //this.constraintLayoutDraw.setVisibility(View.GONE);
                 this.constraintLayoutMagic.setVisibility(View.VISIBLE);
-                this.constraintLayoutMagicTool.setVisibility(View.VISIBLE);
+//                this.constraintLayoutMagicTool.setVisibility(View.VISIBLE);
                 this.polishEditor.clearBrushAllViews();
                 this.polishEditor.setBrushDrawingMode(false);
                 setGoneSave();
@@ -2010,7 +2032,7 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
                         this.imageViewRedoPaint.setVisibility(View.GONE);
                         this.imageViewCleanPaint.setVisibility(View.GONE);
                         this.constraintLayoutSave.setVisibility(View.VISIBLE);
-                        this.constraintLayoutPaintTool.setVisibility(View.GONE);
+//                        this.constraintLayoutPaintTool.setVisibility(View.GONE);
                         this.polishEditor.setBrushDrawingMode(false);
                         setGuideLine();
                         this.polishEditor.clearBrushAllViews();
@@ -2026,7 +2048,7 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
                         this.imageViewUndoMagic.setVisibility(View.GONE);
                         this.imageViewRedoMagic.setVisibility(View.GONE);
                         this.imageViewCleanMagic.setVisibility(View.GONE);
-                        this.constraintLayoutMagicTool.setVisibility(View.GONE);
+//                        this.constraintLayoutMagicTool.setVisibility(View.GONE);
                         this.constraintLayoutSave.setVisibility(View.VISIBLE);
                         this.polishEditor.setBrushDrawingMode(false);
                         setGuideLine();
@@ -2042,7 +2064,7 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
                         viewSlideDown(constraintLayoutNeon);
                         this.imageViewUndoNeon.setVisibility(View.GONE);
                         this.imageViewRedoNeon.setVisibility(View.GONE);
-                        this.constraintLayoutNeonTool.setVisibility(View.GONE);
+//                        this.constraintLayoutNeonTool.setVisibility(View.GONE);
                         this.constraintLayoutSave.setVisibility(View.VISIBLE);
                         this.polishEditor.setBrushDrawingMode(false);
                         setGuideLine();
