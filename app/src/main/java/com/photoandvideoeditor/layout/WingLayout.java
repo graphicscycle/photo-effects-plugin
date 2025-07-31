@@ -10,6 +10,7 @@ import android.os.CountDownTimer;
 import android.os.Handler;
 import android.view.View;
 import android.view.View.OnClickListener;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -56,7 +57,7 @@ public class WingLayout extends BaseActivity implements LayoutItemListener {
     private ImageView imageViewCover;
     private ImageView imageViewWings;
     private ImageView imageViewBackground;
-    private RelativeLayout relativeLayoutRootView;
+    private FrameLayout relativeLayoutRootView;
 
     public static void setFaceBitmap(Bitmap bitmap) {
         faceBitmap = bitmap;
@@ -122,8 +123,7 @@ public class WingLayout extends BaseActivity implements LayoutItemListener {
         imageViewWings = findViewById(R.id.imageViewWings);
         imageViewCover = findViewById(R.id.imageViewBackground);
         imageViewBackground = findViewById(R.id.imageViewCover);
-        recyclerViewWings = (RecyclerView) findViewById(R.id.recyclerViewWings);
-        recyclerViewWings.setLayoutManager(new LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false));
+        recyclerViewWings = findViewById(R.id.recyclerViewWings);
         wingsAdapter = new WingsAdapter(context);
         wingsAdapter.setMenuItemClickLister(this);
         recyclerViewWings.setAdapter(wingsAdapter);

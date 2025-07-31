@@ -261,5 +261,11 @@
     <string name="paint">PAINT</string>
     <string name="neon">NEON</string>
     <string name="size">Size</string>
+    <string name="wing">WING</string>
+    <string name="spiral">Spiral</string>
+    <string name="shape">Shape</string>
+    <string name="frame">Frame</string>
+    <string name="art">ART</string>
+    <string name="motion">MOTION</string>
 
 </resources>

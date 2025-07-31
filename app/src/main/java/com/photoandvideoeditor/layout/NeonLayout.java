@@ -10,6 +10,7 @@ import android.os.CountDownTimer;
 import android.os.Handler;
 import android.view.View;
 import android.view.View.OnClickListener;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -59,7 +60,7 @@ public class NeonLayout extends BaseActivity implements LayoutItemListener {
     public static ImageView imageViewFont;
     private ImageView imageViewBack;
     private ImageView imageViewCover;
-    private RelativeLayout relativeLayoutRootView;
+    private FrameLayout relativeLayoutRootView;
     private TextView textViewSpiral;
     private TextView textViewShape;
     private TextView textViewFrame;

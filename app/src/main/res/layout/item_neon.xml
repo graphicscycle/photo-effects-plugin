@@ -1,45 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:aapt="http://schemas.android.com/aapt"
-    android:gravity="center"
+    android:layout_width="@dimen/_55sdp"
+    android:layout_height="@dimen/_55sdp"
     android:background="?attr/selectableItemBackground"
-    android:layout_width="70dp"
-    android:layout_height="70dp">
+    android:gravity="center">
 
     <androidx.cardview.widget.CardView
         android:id="@+id/card"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_margin="5dp"
+        android:layout_margin="@dimen/_4sdp"
         app:cardBackgroundColor="#2e2e2e"
-        app:cardCornerRadius="7dp"
+        app:cardCornerRadius="@dimen/_5sdp"
         app:cardElevation="0dp">
 
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent">
+
             <ImageView
                 android:id="@+id/imageViewItem1"
-                android:padding="8dp"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"/>
+                android:layout_height="match_parent"
+                android:padding="@dimen/_6sdp" />
+
             <ImageView
                 android:id="@+id/img_lock_pro"
+                android:layout_width="@dimen/_25sdp"
+                android:layout_height="@dimen/_13sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_margin="@dimen/_1sdp"
                 android:background="@drawable/pro_12"
-                android:visibility="gone"
-                android:layout_width="35dp"
-                android:layout_height="18dp"
-                android:layout_margin="2dp"
                 android:scaleType="centerCrop"
-                android:layout_alignParentRight="true"/>
+                android:visibility="gone" />
 
         </RelativeLayout>
     </androidx.cardview.widget.CardView>
+
     <View
         android:id="@+id/selectedBorder"
-        android:background="@drawable/blue_border"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_margin="2dp"/>
+        android:layout_margin="2dp"
+        android:background="@drawable/blue_border" />
 </RelativeLayout>

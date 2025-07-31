@@ -1,97 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layout_neon_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
-    android:id="@+id/layout_neon_root">
+    android:background="@color/white">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/constraint_layout_confirm_neon"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginBottom="5dp"
-        android:background="@color/white"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <ImageView
-            android:id="@+id/imageViewCloseNeon"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:onClick="onClick"
-            android:padding="8dp"
-            android:src="@drawable/ic_round_close"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:tint="@color/dark_grey" />
-
-
-        <ImageView
-            android:id="@+id/imageViewSaveNeon"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:onClick="onClick"
-            android:padding="8dp"
-            android:src="@drawable/ic_round_check"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:tint="@color/dark_grey" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <RelativeLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:gravity="center"
         android:orientation="vertical"
-        app:layout_constraintBottom_toTopOf="@+id/constraint_layout_confirm"
-        app:layout_constraintTop_toBottomOf="@+id/constraint_layout_confirm_neon">
+        app:layout_constraintBottom_toTopOf="@+id/layout_bottom"
+        app:layout_constraintTop_toTopOf="parent">
 
-        <LinearLayout
+        <FrameLayout
+            android:id="@+id/mContentRootView"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="vertical">
+            android:gravity="center">
 
-            <LinearLayout
+            <ImageView
+                android:id="@+id/imageViewBackground"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
+                android:layout_height="match_parent" />
 
-                <RelativeLayout
-                    android:id="@+id/mContentRootView"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center">
+            <ImageView
+                android:id="@+id/imageViewBack"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
 
-                    <ImageView
-                        android:id="@+id/imageViewBackground"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent" />
+            <ImageView
+                android:id="@+id/imageViewCover"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
 
-                    <ImageView
-                        android:id="@+id/imageViewBack"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent" />
+            <ImageView
+                android:id="@+id/imageViewFont"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
 
-                    <ImageView
-                        android:id="@+id/imageViewCover"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent" />
+        </FrameLayout>
 
-                    <ImageView
-                        android:id="@+id/imageViewFont"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent" />
-
-                </RelativeLayout>
-
-            </LinearLayout>
-
-        </LinearLayout>
-
-    </RelativeLayout>
+    </LinearLayout>
 
     <ProgressBar
         android:id="@+id/crop_progress_bar"
@@ -100,203 +51,198 @@
         android:layout_centerInParent="true"
         android:progress="0"
         android:visibility="gone"
-        app:layout_constraintBottom_toTopOf="@+id/constraint_layout_confirm"
+        app:layout_constraintBottom_toTopOf="@+id/layout_bottom"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/constraint_layout_confirm_neon" />
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/constraint_layout_confirm_compare"
+    <LinearLayout
+        android:id="@+id/layout_bottom"
         android:layout_width="match_parent"
-        android:layout_height="35dp"
+        android:layout_height="wrap_content"
         android:background="@color/white"
-        android:layout_marginBottom="5dp"
-        app:layout_constraintBottom_toTopOf="@id/constraint_layout_confirm">
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent">
 
-        <ImageView
-            android:id="@+id/image_view_eraser"
-            android:layout_width="35dp"
-            android:layout_height="35dp"
-            android:layout_marginStart="10dp"
-            android:visibility="gone"
-            android:layout_marginEnd="10dp"
-            android:background="@drawable/background_flip"
-            android:onClick="onClick"
-            android:padding="6dp"
-            android:src="@drawable/ic_eraser"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+        <FrameLayout
+            android:id="@+id/constraint_layout_confirm_neon"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_38sdp"
+            android:layout_marginBottom="@dimen/_12sdp"
+            android:paddingHorizontal="@dimen/_5sdp">
+
+            <ImageView
+                android:id="@+id/imageViewCloseNeon"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_gravity="start|center_vertical"
+                android:onClick="onClick"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/ic_round_close"
+                app:tint="@color/dark_grey" />
+
+            <ImageView
+                android:id="@+id/image_view_eraser"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginEnd="@dimen/_40sdp"
+                android:onClick="onClick"
+                android:padding="@dimen/_8sdp"
+                android:src="@drawable/ic_bg_remover"
+                app:tint="@color/gray" />
+
+            <ImageView
+                android:id="@+id/imageViewSaveNeon"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_gravity="end|center_vertical"
+                android:onClick="onClick"
+                android:padding="@dimen/_5sdp"
+                android:src="@drawable/ic_round_check"
+                app:tint="@color/dark_grey" />
+
+        </FrameLayout>
 
         <SeekBar
             android:id="@+id/seekbarOpacity"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="15dp"
-            android:layout_marginEnd="15dp"
+            android:layout_marginHorizontal="@dimen/_12sdp"
+            android:layout_marginBottom="@dimen/_12sdp"
             android:background="@null"
             android:max="100"
             android:progress="100"
             android:progressDrawable="@drawable/progress_drawable"
             android:splitTrack="false"
-            android:thumb="@drawable/progress_thumb"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/image_view_eraser"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:thumb="@drawable/progress_thumb" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="horizontal">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/constraint_layout_confirm"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/icon_bg_color"
-        app:layout_constraintBottom_toBottomOf="parent">
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/constraint_layout_confirm_filter"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginBottom="5dp"
-            app:layout_constraintBottom_toTopOf="@+id/relativeLayoutEffect">
-
-            <HorizontalScrollView
-                android:layout_width="0dp"
+            <LinearLayout
+                android:id="@+id/linearLayoutSpiral"
+                android:layout_width="@dimen/_65sdp"
                 android:layout_height="match_parent"
-                android:scrollbars="none"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="@dimen/_5sdp">
 
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
+                <TextView
+                    android:id="@+id/text_view_spiral"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/font"
                     android:gravity="center"
-                    android:orientation="horizontal">
+                    android:text="@string/spiral"
+                    android:textColor="@color/icon_active_color"
+                    android:textSize="@dimen/_11ssp" />
 
-                    <LinearLayout
-                        android:id="@+id/linearLayoutSpiral"
-                        android:layout_width="75dp"
-                        android:layout_height="match_parent"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:gravity="center"
-                        android:orientation="vertical">
+                <View
+                    android:id="@+id/view_spiral"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_marginTop="3dp"
+                    android:background="@drawable/background_view" />
 
-                        <TextView
-                            android:id="@+id/text_view_spiral"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/font"
-                            android:gravity="center"
-                            android:text="Spiral"
-                            android:textColor="@color/icon_active_color"
-                            android:textSize="13sp" />
+            </LinearLayout>
 
-                        <View
-                            android:id="@+id/view_spiral"
-                            android:layout_width="4dp"
-                            android:layout_height="4dp"
-                            android:layout_marginTop="3dp"
-                            android:background="@drawable/background_view" />
+            <LinearLayout
+                android:id="@+id/linearLayoutShape"
+                android:layout_width="@dimen/_65sdp"
+                android:layout_height="match_parent"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="@dimen/_5sdp">
 
-                    </LinearLayout>
+                <TextView
+                    android:id="@+id/text_view_shape"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/font"
+                    android:gravity="center"
+                    android:text="@string/shape"
+                    android:textColor="@color/grayText"
+                    android:textSize="@dimen/_11ssp" />
 
-                    <LinearLayout
-                        android:id="@+id/linearLayoutShape"
-                        android:layout_width="75dp"
-                        android:layout_height="match_parent"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:gravity="center"
-                        android:orientation="vertical">
+                <View
+                    android:id="@+id/view_shape"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_marginTop="3dp"
+                    android:background="@drawable/background_view"
+                    android:visibility="invisible" />
 
-                        <TextView
-                            android:id="@+id/text_view_shape"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/font"
-                            android:gravity="center"
-                            android:text="Shape"
-                            android:textColor="@color/grayText"
-                            android:textSize="13sp" />
+            </LinearLayout>
 
-                        <View
-                            android:id="@+id/view_shape"
-                            android:layout_width="4dp"
-                            android:layout_height="4dp"
-                            android:layout_marginTop="3dp"
-                            android:background="@drawable/background_view"
-                            android:visibility="invisible" />
+            <LinearLayout
+                android:id="@+id/linearLayoutFrame"
+                android:layout_width="@dimen/_65sdp"
+                android:layout_height="match_parent"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="@dimen/_5sdp">
 
-                    </LinearLayout>
+                <TextView
+                    android:id="@+id/text_view_frame"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/font"
+                    android:gravity="center"
+                    android:text="@string/frame"
+                    android:textColor="@color/grayText"
+                    android:textSize="@dimen/_11ssp" />
 
-                    <LinearLayout
-                        android:id="@+id/linearLayoutFrame"
-                        android:layout_width="75dp"
-                        android:layout_height="match_parent"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:gravity="center"
-                        android:orientation="vertical">
+                <View
+                    android:id="@+id/view_frame"
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:layout_marginTop="3dp"
+                    android:background="@drawable/background_view"
+                    android:visibility="invisible" />
 
-                        <TextView
-                            android:id="@+id/text_view_frame"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/font"
-                            android:gravity="center"
-                            android:text="Frame"
-                            android:textColor="@color/grayText"
-                            android:textSize="13sp" />
+            </LinearLayout>
 
-                        <View
-                            android:id="@+id/view_frame"
-                            android:layout_width="4dp"
-                            android:layout_height="4dp"
-                            android:layout_marginTop="3dp"
-                            android:background="@drawable/background_view"
-                            android:visibility="invisible" />
+        </LinearLayout>
 
-                    </LinearLayout>
-
-                </LinearLayout>
-
-            </HorizontalScrollView>
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <RelativeLayout
+        <FrameLayout
             android:id="@+id/relativeLayoutEffect"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
+            android:layout_marginBottom="@dimen/_8sdp"
             app:layout_constraintBottom_toBottomOf="parent">
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerViewLine"
                 android:layout_width="match_parent"
-                android:layout_height="70dp"
+                android:layout_height="@dimen/_55sdp"
                 android:layout_gravity="center_horizontal" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerViewShape"
                 android:layout_width="match_parent"
-                android:layout_height="70dp"
+                android:layout_height="@dimen/_55sdp"
                 android:layout_gravity="center_horizontal"
                 android:visibility="gone" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerViewFrame"
                 android:layout_width="match_parent"
-                android:layout_height="70dp"
+                android:layout_height="@dimen/_55sdp"
                 android:layout_gravity="center_horizontal"
                 android:visibility="gone" />
 
-        </RelativeLayout>
+        </FrameLayout>
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

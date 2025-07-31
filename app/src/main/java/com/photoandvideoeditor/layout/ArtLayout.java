@@ -65,7 +65,7 @@ public class ArtLayout extends BaseActivity implements LayoutItemListener,
     private RecyclerView recyclerViewStyle;
     private RecyclerView recyclerViewBack;
     private RecyclerView recyclerViewFront;
-    private LinearLayout linearLayoutStyle;
+//    private LinearLayout linearLayoutStyle;
     private LinearLayout linearLayoutBg;
     private SeekBar seekBarZoom;
     private ArtAdapter artAdapter;
@@ -86,8 +86,9 @@ public class ArtLayout extends BaseActivity implements LayoutItemListener,
         this.frameLayoutBackground = findViewById(R.id.frameLayoutBackground);
         this.seekBarZoom = findViewById(R.id.seekbarZoom);
 
-        this.linearLayoutStyle = findViewById(R.id.linearLayoutStyle);
-        this.linearLayoutStyle.setVisibility(View.VISIBLE);
+//        this.linearLayoutStyle = findViewById(R.id.linearLayoutStyle);
+        recyclerViewStyle = findViewById(R.id.recyclerViewStyle);
+        this.recyclerViewStyle.setVisibility(View.VISIBLE);
         this.linearLayoutBg = findViewById(R.id.linearLayoutBg);
         this.linearLayoutBg.setVisibility(View.GONE);
         this.dripViewImage.setOnTouchListenerCustom(new TouchListener());
@@ -147,14 +148,14 @@ public class ArtLayout extends BaseActivity implements LayoutItemListener,
         });
         findViewById(R.id.relativeLayoutStyle).setOnClickListener(new OnClickListener() {
             public void onClick(View view) {
-                linearLayoutStyle.setVisibility(View.VISIBLE);
+                recyclerViewStyle.setVisibility(View.VISIBLE);
                 linearLayoutBg.setVisibility(View.GONE);
             }
         });
 
         findViewById(R.id.relativeLayoutBackground).setOnClickListener(new OnClickListener() {
             public void onClick(View view) {
-                linearLayoutStyle.setVisibility(View.GONE);
+                recyclerViewStyle.setVisibility(View.GONE);
                 linearLayoutBg.setVisibility(View.VISIBLE);
             }
         });
@@ -180,7 +181,6 @@ public class ArtLayout extends BaseActivity implements LayoutItemListener,
         this.recyclerViewBack.setVisibility(View.VISIBLE);
 
 
-        recyclerViewStyle = findViewById(R.id.recyclerViewStyle);
         recyclerViewStyle.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
         setDripList();
 
@@ -331,24 +331,14 @@ public class ArtLayout extends BaseActivity implements LayoutItemListener,
 
     @Override
     public void onColorSelected(DripColorAdapter.SquareView squareView) {
-        if (squareView.isColor) {
-            dripViewFront.setColorFilter(squareView.drawableId);
-            dripViewBack.setColorFilter(squareView.drawableId);
-        }  else {
-            dripViewFront.setColorFilter(squareView.drawableId);
-            dripViewBack.setColorFilter(squareView.drawableId);
-        }
+        dripViewFront.setColorFilter(squareView.drawableId);
+        dripViewBack.setColorFilter(squareView.drawableId);
     }
 
     @Override
     public void onArtColorSelected(ArtColorAdapter.SquareView squareView) {
-        if (squareView.isColor) {
-            dripViewBackground.setBackgroundColor(squareView.drawableId);
-            dripViewBackground.setImageBitmap(bitmapColorBack);
-        }  else {
-            dripViewBackground.setBackgroundColor(squareView.drawableId);
-            dripViewBackground.setImageBitmap(bitmapColorBack);
-        }
+        dripViewBackground.setBackgroundColor(squareView.drawableId);
+        dripViewBackground.setImageBitmap(bitmapColorBack);
     }
 
     private class saveFile extends android.os.AsyncTask<String, Bitmap, Bitmap> {
