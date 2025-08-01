@@ -17,7 +17,7 @@
             android:layout_marginLeft="15dp"
             android:layout_marginTop="10dp"
             android:layout_marginRight="15dp"
-            android:src="@drawable/logo" />
+            android:src="@drawable/logo01" />
 
         <TextView
             android:id="@+id/dialog_rating_title"

@@ -29,7 +29,7 @@ import android.widget.Toast;
 import androidx.core.internal.view.SupportMenu;
 
 import com.photoandvideoeditor.eraser.ImageUtils;
-import com.photoandvideoeditor.eraser.StickerEraseActivity;
+import com.photoandvideoeditor.eraser.BgRemoverActivity;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -892,7 +892,7 @@ public class EraseView extends androidx.appcompat.widget.AppCompatImageView impl
         }
         if (i == this.REDRAW) {
             this.paint.setColor(-1);
-            this.patternBMPshader = StickerEraseActivity.patternBMPshader;
+            this.patternBMPshader = BgRemoverActivity.patternBMPshader;
             this.paint.setShader(this.patternBMPshader);
         }
         return this.paint;

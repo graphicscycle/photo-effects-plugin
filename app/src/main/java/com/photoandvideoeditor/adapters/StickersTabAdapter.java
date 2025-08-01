@@ -31,73 +31,73 @@ public class StickersTabAdapter extends RecyclerTabLayout.Adapter<StickersTabAda
     public void onBindViewHolder(ViewHolder viewHolder, int i) {
         switch (i) {
             case 0:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.bubble));
+                viewHolder.imageView.setImageResource(R.drawable.bubble);
                 break;
             case 1:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.cartoon));
+                viewHolder.imageView.setImageResource(R.drawable.cartoon);
                 break;
             case 2:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.child));
+                viewHolder.imageView.setImageResource(R.drawable.child);
                 break;
             case 3:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.flower));
+                viewHolder.imageView.setImageResource(R.drawable.flower);
                 break;
             case 4:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.amoji));
+                viewHolder.imageView.setImageResource(R.drawable.amoji);
                 break;
             case 5:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.delicious));
+                viewHolder.imageView.setImageResource(R.drawable.delicious);
                 break;
             case 6:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.newyear));
+                viewHolder.imageView.setImageResource(R.drawable.newyear);
                 break;
             case 7:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.popular));
+                viewHolder.imageView.setImageResource(R.drawable.popular);
                 break;
             case 8:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.emoj));
+                viewHolder.imageView.setImageResource(R.drawable.emoj);
                 break;
             case 9:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.rage));
+                viewHolder.imageView.setImageResource(R.drawable.rage);
                 break;
             case 10:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.christmas));
+                viewHolder.imageView.setImageResource(R.drawable.christmas);
                 break;
             case 11:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.unicorn));
+                viewHolder.imageView.setImageResource(R.drawable.unicorn);
                 break;
             case 12:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.sticker));
+                viewHolder.imageView.setImageResource(R.drawable.sticker);
                 break;
             case 13:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.plant));
+                viewHolder.imageView.setImageResource(R.drawable.plant);
                 break;
             case 14:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.birthday));
+                viewHolder.imageView.setImageResource(R.drawable.birthday);
                 break;
             case 15:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.loveday));
+                viewHolder.imageView.setImageResource(R.drawable.loveday);
                 break;
             case 16:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.chicken));
+                viewHolder.imageView.setImageResource(R.drawable.chicken);
                 break;
             case 17:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.textneon));
+                viewHolder.imageView.setImageResource(R.drawable.textneon);
                 break;
             case 18:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.thuglife));
+                viewHolder.imageView.setImageResource(R.drawable.thuglife);
                 break;
             case 19:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.sweet));
+                viewHolder.imageView.setImageResource(R.drawable.sweet);
                 break;
             case 20:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.celebrate));
+                viewHolder.imageView.setImageResource(R.drawable.celebrate);
                 break;
             case 21:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.happy));
+                viewHolder.imageView.setImageResource(R.drawable.happy);
                 break;
             case 22:
-                viewHolder.imageView.setImageDrawable(this.context.getDrawable(R.drawable.textcolor));
+                viewHolder.imageView.setImageResource(R.drawable.textcolor);
                 break;
 
         }

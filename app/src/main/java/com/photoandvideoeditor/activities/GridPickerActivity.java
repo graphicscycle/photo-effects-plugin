@@ -6,6 +6,7 @@ import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.database.Cursor;
+import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
@@ -51,6 +52,7 @@ import com.photoandvideoeditor.constants.Constants;
 import com.photoandvideoeditor.interfac.OnAlbum;
 import com.photoandvideoeditor.interfac.OnListAlbum;
 import com.photoandvideoeditor.model.ImageModel;
+import com.photoandvideoeditor.utils.FileUtils;
 import com.photoandvideoeditor.utils.Helper;
 
 import java.io.File;
@@ -105,6 +107,13 @@ public class GridPickerActivity extends BaseActivity implements View.OnClickList
 
 
         public String doInBackground(Void... voidArr) {
+//            Uri allImagesuri = null;
+//            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+//                allImagesuri = MediaStore.Images.Media.EXTERNAL_CONTENT_URI;
+//                FileUtils.getPath(getApplicationContext(), allImagesuri);
+//            }
+//            GridPickerActivity.this.dataAlbum = FileUtils.dataAlbum
+
             Cursor query = GridPickerActivity.this.getContentResolver().query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, new String[]{"_data", "bucket_display_name"}, (String) null, (String[]) null, (String) null);
             if (query == null) {
                 return "";
@@ -113,9 +122,12 @@ public class GridPickerActivity extends BaseActivity implements View.OnClickList
             while (query.moveToNext()) {
                 String string = query.getString(columnIndexOrThrow);
                 File file = new File(string);
+                Log.d("pick_tag", "doInBackground: out: "+file.getParent());
+
                 if (file.exists()) {
                     boolean access$000 = GridPickerActivity.this.checkFile(file);
                     if (!GridPickerActivity.this.Check(file.getParent(), GridPickerActivity.this.pathList) && access$000) {
+                        Log.d("pick_tag", "doInBackground: enter: "+file.getParent());
                         GridPickerActivity.this.pathList.add(file.getParent());
                         GridPickerActivity.this.dataAlbum.add(new ImageModel(file.getParentFile().getName(), string, file.getParent()));
                     }

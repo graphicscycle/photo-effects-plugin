@@ -62,7 +62,7 @@ public class AlbumAdapter extends ArrayAdapter<ImageModel> {
         }
         ImageModel item = this.data.get(position);
         holder.txtTitle.setText(item.getName());
-        Glide.with(this.context).load(new File(item.getPathFile())).placeholder(R.drawable.piclist_icon_default).into(holder.imageItem);
+        Glide.with(this.context).load(new File(item.getPathFile())).placeholder(R.drawable.place_holder).into(holder.imageItem);
 
         row.setOnClickListener(v -> {
             if (AlbumAdapter.this.onItem != null) {

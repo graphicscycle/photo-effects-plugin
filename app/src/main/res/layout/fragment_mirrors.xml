@@ -57,7 +57,7 @@
                                 android:id="@+id/imageView2D_1"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
-                                android:src="@drawable/purchase_cover" />
+                                android:src="@drawable/logo01" />
 
                         </com.photoandvideoeditor.mirror.Mirror3D_2Layer>
 
@@ -72,7 +72,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:layout_gravity="center"
-                                android:src="@drawable/purchase_cover" />
+                                android:src="@drawable/logo01" />
 
                         </com.photoandvideoeditor.mirror.Mirror3D_2Layer>
                     </LinearLayout>
@@ -101,7 +101,7 @@
                                 android:id="@+id/imageView2D_3"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
-                                android:src="@drawable/purchase_cover" />
+                                android:src="@drawable/logo01" />
 
                         </com.photoandvideoeditor.mirror.Mirror2D_2Layer>
 
@@ -116,7 +116,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:layout_gravity="center"
-                                android:src="@drawable/purchase_cover" />
+                                android:src="@drawable/logo01" />
 
                         </com.photoandvideoeditor.mirror.Mirror2D_2Layer>
                     </LinearLayout>
@@ -145,7 +145,7 @@
                                 android:id="@+id/imageView2D_5"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
-                                android:src="@drawable/purchase_cover" />
+                                android:src="@drawable/logo01" />
 
                         </com.photoandvideoeditor.mirror.Mirror3D_2Layer>
 
@@ -160,7 +160,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:layout_gravity="center"
-                                android:src="@drawable/purchase_cover" />
+                                android:src="@drawable/logo01" />
 
                         </com.photoandvideoeditor.mirror.Mirror3D_2Layer>
                     </LinearLayout>
@@ -189,7 +189,7 @@
                                 android:id="@+id/imageView2D_7"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
-                                android:src="@drawable/purchase_cover"
+                                android:src="@drawable/logo01"
                                 android:rotation="180"/>
 
                         </com.photoandvideoeditor.mirror.Mirror2D_3Layer>
@@ -205,7 +205,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:layout_gravity="center"
-                                android:src="@drawable/purchase_cover" />
+                                android:src="@drawable/logo01" />
 
                         </com.photoandvideoeditor.mirror.Mirror2D_3Layer>
                     </LinearLayout>
@@ -234,7 +234,7 @@
                                 android:id="@+id/imageView2D_9"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
-                                android:src="@drawable/purchase_cover" />
+                                android:src="@drawable/logo01" />
 
                         </com.photoandvideoeditor.mirror.Mirror2D_3Layer>
 
@@ -250,7 +250,7 @@
                                 android:layout_height="match_parent"
                                 android:layout_gravity="center"
                                 android:rotation="180"
-                                android:src="@drawable/purchase_cover" />
+                                android:src="@drawable/logo01" />
 
                         </com.photoandvideoeditor.mirror.Mirror2D_3Layer>
                     </LinearLayout>
@@ -279,7 +279,7 @@
                                 android:id="@+id/imageView2D_11"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
-                                android:src="@drawable/purchase_cover"/>
+                                android:src="@drawable/logo01"/>
 
                         </com.photoandvideoeditor.mirror.Mirror2D_3L>
 
@@ -294,7 +294,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:layout_gravity="center"
-                                android:src="@drawable/purchase_cover"/>
+                                android:src="@drawable/logo01"/>
 
                         </com.photoandvideoeditor.mirror.Mirror2D_3L>
 
@@ -309,7 +309,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:layout_gravity="center"
-                                android:src="@drawable/purchase_cover"/>
+                                android:src="@drawable/logo01"/>
 
                         </com.photoandvideoeditor.mirror.Mirror2D_3L>
 
@@ -341,7 +341,7 @@
                                 android:id="@+id/imageView3D_1"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
-                                android:src="@drawable/purchase_cover" />
+                                android:src="@drawable/logo01" />
 
                         </com.photoandvideoeditor.mirror.Mirror3D_2Layer>
 
@@ -356,7 +356,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:layout_gravity="center"
-                                android:src="@drawable/purchase_cover" />
+                                android:src="@drawable/logo01" />
 
                         </com.photoandvideoeditor.mirror.Mirror3D_2Layer>
                     </LinearLayout>
@@ -385,7 +385,7 @@
                                 android:id="@+id/imageView3D_3"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
-                                android:src="@drawable/purchase_cover" />
+                                android:src="@drawable/logo01" />
 
                         </com.photoandvideoeditor.mirror.Mirror3D_4Layer>
 
@@ -400,7 +400,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:layout_gravity="center"
-                                android:src="@drawable/purchase_cover" />
+                                android:src="@drawable/logo01" />
 
                         </com.photoandvideoeditor.mirror.Mirror3D_4Layer>
 
@@ -415,7 +415,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:layout_gravity="center"
-                                android:src="@drawable/purchase_cover" />
+                                android:src="@drawable/logo01" />
 
                         </com.photoandvideoeditor.mirror.Mirror3D_4Layer>
 
@@ -430,7 +430,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:layout_gravity="center"
-                                android:src="@drawable/purchase_cover" />
+                                android:src="@drawable/logo01" />
 
                         </com.photoandvideoeditor.mirror.Mirror3D_4Layer>
                     </LinearLayout>

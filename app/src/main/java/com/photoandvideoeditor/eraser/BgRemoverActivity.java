@@ -38,7 +38,7 @@ import com.photoandvideoeditor.support.Constants;
 import com.photoandvideoeditor.support.MyExceptionHandlerPix;
 
 
-public class StickerEraseActivity extends BaseActivity implements OnClickListener {
+public class BgRemoverActivity extends BaseActivity implements OnClickListener {
     public static Bitmap bgCircleBit = null, bitmap = null;
     public static int curBgType = 1, orgBitHeight, orgBitWidth;
     public static BitmapShader patternBMPshader;
@@ -72,7 +72,7 @@ public class StickerEraseActivity extends BaseActivity implements OnClickListene
         setContentView(R.layout.activity_polish_eraser);
         setEdgeToEdgeEnable(findViewById(R.id.activity_main));
 
-        Thread.setDefaultUncaughtExceptionHandler(new MyExceptionHandlerPix(StickerEraseActivity.this));
+        Thread.setDefaultUncaughtExceptionHandler(new MyExceptionHandlerPix(BgRemoverActivity.this));
         openFrom = getIntent().getStringExtra(Constants.KEY_OPEN_FROM);
 
         this.animSlideUp = AnimationUtils.loadAnimation(getApplicationContext(), R.anim.anim_slide_up);
@@ -89,11 +89,11 @@ public class StickerEraseActivity extends BaseActivity implements OnClickListene
         this.main_rel.postDelayed(new Runnable() {
             public void run() {
                 if (isTutOpen) {
-                    imageViewBackgroundCover.setImageBitmap(ImageUtils.getTiledBitmap(StickerEraseActivity.this, R.drawable.tbg3, width, height));
-                    bgCircleBit = ImageUtils.getBgCircleBit(StickerEraseActivity.this, R.drawable.tbg3);
+                    imageViewBackgroundCover.setImageBitmap(ImageUtils.getTiledBitmap(BgRemoverActivity.this, R.drawable.tbg3, width, height));
+                    bgCircleBit = ImageUtils.getBgCircleBit(BgRemoverActivity.this, R.drawable.tbg3);
                 } else {
-                    imageViewBackgroundCover.setImageBitmap(ImageUtils.getTiledBitmap(StickerEraseActivity.this, R.drawable.tbg, width, height));
-                    StickerEraseActivity.bgCircleBit = ImageUtils.getBgCircleBit(StickerEraseActivity.this, R.drawable.tbg);
+                    imageViewBackgroundCover.setImageBitmap(ImageUtils.getTiledBitmap(BgRemoverActivity.this, R.drawable.tbg, width, height));
+                    BgRemoverActivity.bgCircleBit = ImageUtils.getBgCircleBit(BgRemoverActivity.this, R.drawable.tbg);
                 }
                 importImageFromUri();
             }
@@ -348,7 +348,7 @@ public class StickerEraseActivity extends BaseActivity implements OnClickListene
                     bitmap = this.dv.getFinalBitmap();
                     if (bitmap != null) {
                         try {
-                            int dpToPx = ImageUtils.dpToPx(StickerEraseActivity.this, 42.0f);
+                            int dpToPx = ImageUtils.dpToPx(BgRemoverActivity.this, 42.0f);
                             bitmap = ImageUtils.resizeBitmap(bitmap, orgBitWidth + dpToPx + dpToPx, orgBitHeight + dpToPx + dpToPx);
                             int i = dpToPx + dpToPx;
                             bitmap = Bitmap.createBitmap(bitmap, dpToPx, dpToPx, bitmap.getWidth() - i, bitmap.getHeight() - i);
@@ -495,9 +495,9 @@ public class StickerEraseActivity extends BaseActivity implements OnClickListene
                         showDialog = true;
                     } else {
                         orgBitmap = b.copy(b.getConfig(), true);
-                        int dpToPx = ImageUtils.dpToPx(StickerEraseActivity.this, 42.0f);
-                        StickerEraseActivity.orgBitWidth = b.getWidth();
-                        StickerEraseActivity.orgBitHeight = b.getHeight();
+                        int dpToPx = ImageUtils.dpToPx(BgRemoverActivity.this, 42.0f);
+                        BgRemoverActivity.orgBitWidth = b.getWidth();
+                        BgRemoverActivity.orgBitHeight = b.getHeight();
                         Bitmap createBitmap = Bitmap.createBitmap(b.getWidth() + dpToPx + dpToPx, b.getHeight() + dpToPx + dpToPx, b.getConfig());
                         Canvas canvas = new Canvas(createBitmap);
                         canvas.drawColor(0);
@@ -525,7 +525,7 @@ public class StickerEraseActivity extends BaseActivity implements OnClickListene
             @SuppressLint({"WrongConstant"})
             public void onDismiss(DialogInterface dialogInterface) {
                 if (showDialog) {
-                    StickerEraseActivity stickerRemoveActivity = StickerEraseActivity.this;
+                    BgRemoverActivity stickerRemoveActivity = BgRemoverActivity.this;
                     Toast.makeText(stickerRemoveActivity, stickerRemoveActivity.getResources().getString(R.string.import_error), Toast.LENGTH_SHORT).show();
                     finish();
                     return;
@@ -561,21 +561,21 @@ public class StickerEraseActivity extends BaseActivity implements OnClickListene
         this.dv.setUndoRedoListener(new EraseView.UndoRedoListener() {
             public void enableUndo(boolean z, int i) {
                 if (z) {
-                    StickerEraseActivity stickerRemoveActivity = StickerEraseActivity.this;
+                    BgRemoverActivity stickerRemoveActivity = BgRemoverActivity.this;
                     stickerRemoveActivity.setBGDrawable(i, undo_btn, R.drawable.ic_undo, z);
                     return;
                 }
-                StickerEraseActivity stickerRemoveActivity2 = StickerEraseActivity.this;
+                BgRemoverActivity stickerRemoveActivity2 = BgRemoverActivity.this;
                 stickerRemoveActivity2.setBGDrawable(i, undo_btn, R.drawable.ic_undo, z);
             }
 
             public void enableRedo(boolean z, int i) {
                 if (z) {
-                    StickerEraseActivity stickerRemoveActivity = StickerEraseActivity.this;
+                    BgRemoverActivity stickerRemoveActivity = BgRemoverActivity.this;
                     stickerRemoveActivity.setBGDrawable(i, redo_btn, R.drawable.ic_redo, z);
                     return;
                 }
-                StickerEraseActivity stickerRemoveActivity2 = StickerEraseActivity.this;
+                BgRemoverActivity stickerRemoveActivity2 = BgRemoverActivity.this;
                 stickerRemoveActivity2.setBGDrawable(i, redo_btn, R.drawable.ic_redo, z);
             }
         });

@@ -384,38 +384,6 @@ public class MyApplication extends Application {
         System.gc();
     }
 
-    public void setupFirebaseConfig(Task task) {
-        if (task.isSuccessful()) {
-            String string = mFirebaseRemoteConfig.getString(getResources().getString(R.string.Kotlins_api));
-            String string2 = mFirebaseRemoteConfig.getString(getResources().getString(R.string.Kotlins_key));
-            if (TextUtils.isEmpty(UtilsShareddata.get(Util_StringShared.MYGST_API))) {
-                UtilsShareddata.set(Util_StringShared.MYGST_API, string);
-            }
-            if (TextUtils.isEmpty(UtilsShareddata.get(Util_StringShared.MYGST_KEY))) {
-                UtilsShareddata.set(Util_StringShared.MYGST_KEY, string2);
-            }
-        }
-
-
-        if (leastRecentlyUsedCacheEvictor == null) {
-            leastRecentlyUsedCacheEvictor = new LeastRecentlyUsedCacheEvictor(exoPlayerCacheSize);
-        }
-
-        if (exoDatabaseProvider != null) {
-            exoDatabaseProvider = new ExoDatabaseProvider(this);
-        }
-
-        if (simpleCache == null) {
-            simpleCache = new SimpleCache(getCacheDir(), leastRecentlyUsedCacheEvictor, exoDatabaseProvider);
-            if (simpleCache.getCacheSpace() >= 400207768) {
-                cacheClear();
-            }
-            Log.i("TAG", "onCreate: " + simpleCache.getCacheSpace());
-        }
-
-
-    }
-
     public boolean deleteDir(File dir) {
         if (dir != null && dir.isDirectory()) {
             String[] children = dir.list();

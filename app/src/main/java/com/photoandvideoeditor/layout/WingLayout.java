@@ -14,13 +14,11 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
-import android.widget.RelativeLayout;
 import android.widget.SeekBar;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.palette.graphics.Palette;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.photoandvideoeditor.R;
@@ -30,7 +28,7 @@ import com.photoandvideoeditor.activities.EditorActivity;
 import com.photoandvideoeditor.adapters.WingsAdapter;
 import com.photoandvideoeditor.crop.MLCropAsyncTask;
 import com.photoandvideoeditor.crop.MLOnCropTaskCompleted;
-import com.photoandvideoeditor.eraser.StickerEraseActivity;
+import com.photoandvideoeditor.eraser.BgRemoverActivity;
 import com.photoandvideoeditor.listener.LayoutItemListener;
 import com.photoandvideoeditor.listener.MultiTouchListener;
 import com.photoandvideoeditor.support.Constants;
@@ -167,8 +165,8 @@ public class WingLayout extends BaseActivity implements LayoutItemListener {
 
         findViewById(R.id.image_view_eraser).setOnClickListener(new OnClickListener() {
             public void onClick(View view) {
-                StickerEraseActivity.b = cutBitmap;
-                Intent intent = new Intent(WingLayout.this, StickerEraseActivity.class);
+                BgRemoverActivity.b = cutBitmap;
+                Intent intent = new Intent(WingLayout.this, BgRemoverActivity.class);
                 intent.putExtra(Constants.KEY_OPEN_FROM, Constants.VALUE_OPEN_FROM_WING);
                 startActivityForResult(intent, 1024);
             }

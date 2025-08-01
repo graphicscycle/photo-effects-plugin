@@ -43,7 +43,6 @@ import androidx.core.content.ContextCompat;
 import androidx.core.internal.view.SupportMenu;
 import androidx.exifinterface.media.ExifInterface;
 import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
@@ -53,8 +52,6 @@ import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.FullScreenContentCallback;
 import com.google.android.gms.ads.LoadAdError;
-import com.google.android.gms.ads.MobileAds;
-import com.google.android.gms.ads.initialization.OnInitializationCompleteListener;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
 import com.google.firebase.database.DataSnapshot;
@@ -80,7 +77,7 @@ import com.photoandvideoeditor.assets.StickerFileAsset;
 import com.photoandvideoeditor.constants.StoreManager;
 import com.photoandvideoeditor.draw.DrawModel;
 import com.photoandvideoeditor.draw.Drawing;
-import com.photoandvideoeditor.eraser.StickerEraseActivity;
+import com.photoandvideoeditor.eraser.BgRemoverActivity;
 import com.photoandvideoeditor.event.AlignHorizontallyEvent;
 import com.photoandvideoeditor.event.DeleteIconEvent;
 import com.photoandvideoeditor.event.EditTextIconEvent;
@@ -133,7 +130,6 @@ import com.photoandvideoeditor.utils.Helper;
 import com.photoandvideoeditor.utils.NetworkHelper;
 import com.photoandvideoeditor.utils.SaveFileUtils;
 import com.photoandvideoeditor.utils.SystemUtil;
-import com.photoandvideoeditor.video_maker.activity.MainActivity;
 
 import org.jetbrains.annotations.NotNull;
 import org.wysaid.myUtils.MsgUtil;
@@ -148,7 +144,6 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
-import java.util.Objects;
 
 @SuppressLint("StaticFieldLeak")
 public class EditorActivity extends BaseActivity implements OnPolishEditorListener,
@@ -219,19 +214,9 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
     private ConstraintLayout constraintLayoutSaveOverlay;
     private ConstraintLayout constraintLayoutSaveText;
     private ConstraintLayout constraintLayoutSaveSticker;
-    private ConstraintLayout constraintLayoutConfirmCompareHardmix;
-    private ConstraintLayout constraintLayoutDodge;
-    private ConstraintLayout constraintLayoutConfirmCompareDodge;
-    private ConstraintLayout constraintLayoutDivide;
-    private ConstraintLayout constraintLayoutConfirmCompareDivide;
-    private ConstraintLayout constraintLayoutBurn;
-    private ConstraintLayout constraintLayoutConfirmCompareBurn;
     private ConstraintLayout constraintLayoutPaint;
-//    private FrameLayout constraintLayoutPaintTool;
     private ConstraintLayout constraintLayoutNeon;
-//    private ConstraintLayout constraintLayoutNeonTool;
     private ConstraintLayout constraintLayoutMagic;
-//    private ConstraintLayout constraintLayoutMagicTool;
     public ConstraintLayout constraintLayoutFilter;
     private ConstraintLayout constraintLayoutSticker;
     private ConstraintLayout constraintLayoutAddText;
@@ -1799,8 +1784,8 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
                 this.constraintLayoutEffects.setVisibility(View.GONE);
                 goneLayout();
 //                new dripEffect().execute();
-                StickerEraseActivity.b = mainBitmap;
-                Intent intent = new Intent(this, StickerEraseActivity.class);
+                BgRemoverActivity.b = mainBitmap;
+                Intent intent = new Intent(this, BgRemoverActivity.class);
                 intent.putExtra(Constants.KEY_OPEN_FROM, Constants.KEY_OPEN_FROM_MAIN);
                 startActivityForResult(intent, 1024);
 

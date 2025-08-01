@@ -55,7 +55,7 @@ public class ListAlbumAdapter extends ArrayAdapter<ImageModel> {
             holder = (RecordHolder) row.getTag();
         }
         final ImageModel item = this.data.get(position);
-        Glide.with(context).load(item.getPathFile()).placeholder(R.drawable.piclist_icon_default).into(holder.imageItem);
+        Glide.with(context).load(item.getPathFile()).placeholder(R.drawable.place_holder).into(holder.imageItem);
 
         holder.click.setVisibility(View.GONE);
         if (ImagePickerActivity.listItemSelect.size() > 0) {

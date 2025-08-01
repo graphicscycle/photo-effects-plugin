@@ -39,7 +39,7 @@ public class MaskBitmap3D {
     private static float axisY;
     private static Bitmap[][] bitmaps;
     private static Camera camera = new Camera();
-   static int direction = 0;
+    static int direction = 0;
     static float f18f;
     private static Matrix matrix = new Matrix();
     static final Paint paint = new Paint();
@@ -766,8 +766,8 @@ public class MaskBitmap3D {
         camera.getMatrix(matrix);
         camera.restore();
         paint.setAlpha(255);
-        Drawable drawable = MyApplication.getInstance().getResources().getDrawable(R.drawable.left);
-        Drawable drawable2 = MyApplication.getInstance().getResources().getDrawable(R.drawable.right);
+        Drawable drawable = ContextCompat.getDrawable(MyApplication.getContext(), R.drawable.left);
+        Drawable drawable2 = ContextCompat.getDrawable(MyApplication.getContext(), R.drawable.right);
         paint.setColorFilter(new PorterDuffColorFilter(ContextCompat.getColor(MyApplication.getInstance(), R.color.filter_0), PorterDuff.Mode.LIGHTEN));
         if (i == 0) {
             canvas.drawBitmap(bitmap, matrix, paint);

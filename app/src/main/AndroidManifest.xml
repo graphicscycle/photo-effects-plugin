@@ -68,7 +68,7 @@
             android:theme="@style/AppTheme.NoActionBar"
             tools:ignore="DiscouragedApi,LockedOrientationActivity" />
         <activity
-            android:name=".eraser.StickerEraseActivity"
+            android:name=".eraser.BgRemoverActivity"
             android:exported="false"
             android:screenOrientation="userPortrait"
             android:theme="@style/AppTheme.NoActionBar"

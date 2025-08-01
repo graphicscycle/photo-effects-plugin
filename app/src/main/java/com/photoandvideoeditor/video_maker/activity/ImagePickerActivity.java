@@ -492,7 +492,7 @@ public class ImagePickerActivity extends BaseActivity implements OnClickListener
         ImageView btnDelete = viewItemSelected.findViewById(R.id.btnDelete);
 
         imageItem.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        Glide.with(this).load(item.getPathFile()).placeholder(R.drawable.piclist_icon_default).into(imageItem);
+        Glide.with(this).load(item.getPathFile()).placeholder(R.drawable.place_holder).into(imageItem);
 
         btnDelete.setOnClickListener(v -> {
             ImagePickerActivity.this.layoutListItemSelect.removeView(viewItemSelected);

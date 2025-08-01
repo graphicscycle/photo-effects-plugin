@@ -21,17 +21,13 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.ItemTouchHelper;
 
 import com.photoandvideoeditor.R;
 import com.photoandvideoeditor.activities.BaseActivity;
 import com.photoandvideoeditor.activities.EditorActivity;
 import com.photoandvideoeditor.crop.CropAsyncTask;
-import com.photoandvideoeditor.eraser.StickerEraseActivity;
+import com.photoandvideoeditor.eraser.BgRemoverActivity;
 import com.photoandvideoeditor.polish.PolishMotionView;
 import com.photoandvideoeditor.polish.PolishMotionViewTouchBase;
 import com.photoandvideoeditor.support.Constants;
@@ -158,8 +154,8 @@ public class MotionLayout extends BaseActivity {
 
         this.findViewById(R.id.image_view_compare_eraser).setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
-                StickerEraseActivity.b = imageBitmap;
-                Intent intent = new Intent(MotionLayout.this, StickerEraseActivity.class);
+                BgRemoverActivity.b = imageBitmap;
+                Intent intent = new Intent(MotionLayout.this, BgRemoverActivity.class);
                 intent.putExtra(Constants.KEY_OPEN_FROM, Constants.VALUE_OPEN_FROM_MOTION);
                 startActivityForResult(intent, 1024);
             }

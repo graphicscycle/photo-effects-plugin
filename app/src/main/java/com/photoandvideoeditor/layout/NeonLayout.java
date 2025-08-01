@@ -14,7 +14,6 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
-import android.widget.RelativeLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -32,7 +31,7 @@ import com.photoandvideoeditor.activities.EditorActivity;
 import com.photoandvideoeditor.adapters.NeonAdapter;
 import com.photoandvideoeditor.crop.MLCropAsyncTask;
 import com.photoandvideoeditor.crop.MLOnCropTaskCompleted;
-import com.photoandvideoeditor.eraser.StickerEraseActivity;
+import com.photoandvideoeditor.eraser.BgRemoverActivity;
 import com.photoandvideoeditor.listener.LayoutItemListener;
 import com.photoandvideoeditor.listener.MultiTouchListener;
 import com.photoandvideoeditor.support.Constants;
@@ -224,8 +223,8 @@ public class NeonLayout extends BaseActivity implements LayoutItemListener {
 
         findViewById(R.id.image_view_eraser).setOnClickListener(new OnClickListener() {
             public void onClick(View view) {
-                StickerEraseActivity.b = selectedBitmap;
-                Intent intent = new Intent(NeonLayout.this, StickerEraseActivity.class);
+                BgRemoverActivity.b = selectedBitmap;
+                Intent intent = new Intent(NeonLayout.this, BgRemoverActivity.class);
                 intent.putExtra(Constants.KEY_OPEN_FROM, Constants.VALUE_OPEN_FROM_NEON);
                 startActivityForResult(intent, 1024);
             }

@@ -19,7 +19,7 @@ public enum AllTheme {
         }
 
         public ArrayList<MaskBitmap3D.EFFECT> getTheme() {
-            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList();
+            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList<>();
             arrayList.add(MaskBitmap3D.EFFECT.Pixel_effect);
             arrayList.add(MaskBitmap3D.EFFECT.Erase_Slide);
             arrayList.add(MaskBitmap3D.EFFECT.Erase);
@@ -50,7 +50,7 @@ public enum AllTheme {
         }
 
         public ArrayList<MaskBitmap3D.EFFECT> getTheme() {
-            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList();
+            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList<>();
             arrayList.add(MaskBitmap3D.EFFECT.Crossfade);
             arrayList.add(MaskBitmap3D.EFFECT.filter_color);
             arrayList.add(MaskBitmap3D.EFFECT.Dip_to_Rani);
@@ -70,7 +70,7 @@ public enum AllTheme {
         }
 
         public ArrayList<MaskBitmap3D.EFFECT> getTheme() {
-            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList();
+            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList<>();
             arrayList.add(MaskBitmap3D.EFFECT.Erase_Slide);
             arrayList.add(MaskBitmap3D.EFFECT.Erase);
             return arrayList;
@@ -89,7 +89,7 @@ public enum AllTheme {
         }
 
         public ArrayList<MaskBitmap3D.EFFECT> getTheme() {
-            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList();
+            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList<>();
             arrayList.add(MaskBitmap3D.EFFECT.Curved_down);
             arrayList.add(MaskBitmap3D.EFFECT.Tilt_Drift);
             return arrayList;
@@ -108,7 +108,7 @@ public enum AllTheme {
         }
 
         public ArrayList<MaskBitmap3D.EFFECT> getTheme() {
-            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList();
+            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList<>();
             arrayList.add(MaskBitmap3D.EFFECT.Whole3D_BT);
             arrayList.add(MaskBitmap3D.EFFECT.Whole3D_TB);
             arrayList.add(MaskBitmap3D.EFFECT.Whole3D_LR);
@@ -164,7 +164,7 @@ public enum AllTheme {
         }
 
         public ArrayList<MaskBitmap3D.EFFECT> getTheme() {
-            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList();
+            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList<>();
             arrayList.add(MaskBitmap3D.EFFECT.Cross_Merge);
             return arrayList;
         }
@@ -179,11 +179,11 @@ public enum AllTheme {
         }
 
         public int getThemeMusic() {
-            return R.raw.lehangatone;
+            return R.raw.tujekitnaachahnelagehum;
         }
 
         public ArrayList<MaskBitmap3D.EFFECT> getTheme() {
-            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList();
+            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList<>();
             arrayList.add(MaskBitmap3D.EFFECT.Pixel_effect);
             return arrayList;
         }
@@ -203,7 +203,7 @@ public enum AllTheme {
         }
 
         public ArrayList<MaskBitmap3D.EFFECT> getTheme() {
-            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList();
+            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList<>();
             arrayList.add(MaskBitmap3D.EFFECT.Cross_Shutter_1);
             return arrayList;
         }
@@ -219,11 +219,11 @@ public enum AllTheme {
         }
 
         public int getThemeMusic() {
-            return R.raw.palpaldillkpass;
+            return R.raw.song_3;
         }
 
         public ArrayList<MaskBitmap3D.EFFECT> getTheme() {
-            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList();
+            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList<>();
             arrayList.add(MaskBitmap3D.EFFECT.Row_Split);
             arrayList.add(MaskBitmap3D.EFFECT.Col_Split);
             return arrayList;
@@ -245,7 +245,7 @@ public enum AllTheme {
         }
 
         public ArrayList<MaskBitmap3D.EFFECT> getTheme() {
-            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList();
+            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList<>();
             arrayList.add(MaskBitmap3D.EFFECT.Flip_Page_Right);
             return arrayList;
         }
@@ -264,7 +264,7 @@ public enum AllTheme {
         }
 
         public ArrayList<MaskBitmap3D.EFFECT> getTheme() {
-            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList();
+            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList<>();
             arrayList.add(MaskBitmap3D.EFFECT.Jalousie_BT);
             arrayList.add(MaskBitmap3D.EFFECT.Jalousie_LR);
             return arrayList;
@@ -285,7 +285,7 @@ public enum AllTheme {
         }
 
         public ArrayList<MaskBitmap3D.EFFECT> getTheme() {
-            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList();
+            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList<>();
             arrayList.add(MaskBitmap3D.EFFECT.Whole3D_BT);
             arrayList.add(MaskBitmap3D.EFFECT.Whole3D_TB);
             arrayList.add(MaskBitmap3D.EFFECT.Whole3D_LR);
@@ -308,7 +308,7 @@ public enum AllTheme {
         }
 
         public ArrayList<MaskBitmap3D.EFFECT> getTheme() {
-            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList();
+            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList<>();
             arrayList.add(MaskBitmap3D.EFFECT.SepartConbine_BT);
             arrayList.add(MaskBitmap3D.EFFECT.SepartConbine_TB);
             arrayList.add(MaskBitmap3D.EFFECT.SepartConbine_LR);
@@ -331,7 +331,7 @@ public enum AllTheme {
         }
 
         public ArrayList<MaskBitmap3D.EFFECT> getTheme() {
-            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList();
+            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList<>();
             arrayList.add(MaskBitmap3D.EFFECT.RollInTurn_BT);
             arrayList.add(MaskBitmap3D.EFFECT.RollInTurn_TB);
             arrayList.add(MaskBitmap3D.EFFECT.RollInTurn_LR);
@@ -354,7 +354,7 @@ public enum AllTheme {
         }
 
         public ArrayList<MaskBitmap3D.EFFECT> getTheme() {
-            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList();
+            ArrayList<MaskBitmap3D.EFFECT> arrayList = new ArrayList<>();
             arrayList.add(MaskBitmap3D.EFFECT.Roll2D_BT);
             arrayList.add(MaskBitmap3D.EFFECT.Roll2D_TB);
             arrayList.add(MaskBitmap3D.EFFECT.Roll2D_LR);

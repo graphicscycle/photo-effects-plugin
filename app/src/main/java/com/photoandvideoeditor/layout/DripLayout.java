@@ -33,7 +33,7 @@ import com.photoandvideoeditor.assets.BrushColorAsset;
 import com.photoandvideoeditor.crop.MLCropAsyncTask;
 import com.photoandvideoeditor.crop.MLOnCropTaskCompleted;
 import com.photoandvideoeditor.drip.imagescale.TouchListener;
-import com.photoandvideoeditor.eraser.StickerEraseActivity;
+import com.photoandvideoeditor.eraser.BgRemoverActivity;
 import com.photoandvideoeditor.listener.BackgroundItemListener;
 import com.photoandvideoeditor.listener.LayoutItemListener;
 import com.photoandvideoeditor.listener.MultiTouchListener;
@@ -173,8 +173,8 @@ public class DripLayout extends BaseActivity implements LayoutItemListener, Back
 
         this.findViewById(R.id.relativeLayoutEraser).setOnClickListener(new OnClickListener() {
             public void onClick(View view) {
-                StickerEraseActivity.b = cutBitmap;
-                Intent intent = new Intent(DripLayout.this, StickerEraseActivity.class);
+                BgRemoverActivity.b = cutBitmap;
+                Intent intent = new Intent(DripLayout.this, BgRemoverActivity.class);
                 intent.putExtra(Constants.KEY_OPEN_FROM, Constants.VALUE_OPEN_FROM_DRIP);
                 startActivityForResult(intent, 1024);
             }

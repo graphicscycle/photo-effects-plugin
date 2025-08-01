@@ -62,7 +62,7 @@ public class FilterFileAsset {
 //            new FiltersCode("@adjust lut filter/vintage_3.webp", "VT-3"),
 //            new FiltersCode("@adjust lut filter/tone_1.webp", "TN-1"),
 //            new FiltersCode("@adjust lut filter/tone_2.webp", "TN-2"),
-//            new FiltersCode("@adjust lut filter/tone_3.webp", "TN-3"),
+            new FiltersCode("@adjust lut filter/tone_3.webp", "TN-3"),
             new FiltersCode("@adjust lut filter/tone_4.webp", "TN-4"),
 //            new FiltersCode("@adjust lut filter/tone_5.webp", "TN-5"),
 //            new FiltersCode("@adjust lut filter/tone_6.webp", "TN-6"),
@@ -85,9 +85,9 @@ public class FilterFileAsset {
 //            new FiltersCode("@adjust lut filter/film_5.webp", "FL-5"),
 //            new FiltersCode("@adjust lut filter/film_6.webp", "FL-6"),
 //            new FiltersCode("@adjust lut filter/fade_1.webp", "FL-7"),
-//            new FiltersCode("@adjust lut filter/fuji_1.webp", "FJ-1"),
-//            new FiltersCode("@adjust lut filter/fuji_2.webp", "FJ-2"),
-//            new FiltersCode("@adjust lut filter/fuji_3.webp", "FJ-3"),
+            new FiltersCode("@adjust lut filter/fuji_1.webp", "FJ-1"),
+            new FiltersCode("@adjust lut filter/fuji_2.webp", "FJ-2"),
+            new FiltersCode("@adjust lut filter/fuji_3.webp", "FJ-3"),
 //            new FiltersCode("@adjust lut filter/fuji_4.webp", "FJ-4"),
 //            new FiltersCode("@adjust lut filter/fuji_5.webp", "FJ-5"),
 //            new FiltersCode("@adjust lut filter/fuji_6.webp", "FJ-6"),
@@ -103,8 +103,8 @@ public class FilterFileAsset {
 //            new FiltersCode("@adjust lut filter/bw_4.webp", "BW-4"),
 //            new FiltersCode("@adjust lut filter/bw_5.webp", "BW-5"),
 //            new FiltersCode("@adjust lut filter/bw_6.webp", "BW-6"),
-//            new FiltersCode("@adjust lut filter/kodak_1.webp", "KD-1"),
-            new FiltersCode("@adjust lut filter/kodak_2.webp", "KD-2"),
+            new FiltersCode("@adjust lut filter/kodak_1.webp", "KD-1"),
+//            new FiltersCode("@adjust lut filter/kodak_2.webp", "KD-2"),
             new FiltersCode("@adjust lut filter/kodak_3.webp", "KD-3"),
 //            new FiltersCode("@adjust lut filter/kodak_4.webp", "KD-4"),
 //            new FiltersCode("@adjust lut filter/kodak_5.webp", "KD-5"),
@@ -115,7 +115,7 @@ public class FilterFileAsset {
             new FiltersCode("@adjust lut filter/legacy_1.webp", "LG-1"),
 //            new FiltersCode("@adjust lut filter/legacy_2.webp", "LG-2"),
             new FiltersCode("@adjust lut filter/legacy_3.webp", "LG-3"),
-            new FiltersCode("@adjust lut filter/legacy_3.webp", "LG-4"),
+//            new FiltersCode("@adjust lut filter/legacy_3.webp", "LG-4"),
 //            new FiltersCode("@adjust lut filter/legacy_5.webp", "LG-5"),
 //            new FiltersCode("@adjust lut filter/legacy_6.webp", "LG-6"),
             new FiltersCode("@adjust lut filter/legacy_7.webp", "LG-7"),
@@ -229,7 +229,7 @@ public class FilterFileAsset {
 
 
     public static List<Bitmap> getListBitmapFilter(Bitmap bitmap) {
-        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList = new ArrayList<>();
         SharedContext sharedContext = SharedContext.create();
         sharedContext.makeCurrent();
         CGEImageHandler cgeImageHandler = new CGEImageHandler();
