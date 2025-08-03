@@ -38,34 +38,34 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:orientation="vertical"
         android:gravity="center"
+        android:orientation="vertical"
         app:layout_constraintBottom_toTopOf="@+id/constraint_layout_confirm"
         app:layout_constraintTop_toTopOf="parent">
 
         <FrameLayout
-                    android:id="@+id/relativeLayoutRootView"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center">
+            android:id="@+id/relativeLayoutRootView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center">
 
-                    <ImageView
-                        android:id="@+id/imageViewBackground"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:visibility="visible" />
+            <ImageView
+                android:id="@+id/imageViewBackground"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="visible" />
 
-                    <ImageView
-                        android:id="@+id/imageViewWings"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent" />
+            <ImageView
+                android:id="@+id/imageViewWings"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
 
-                    <ImageView
-                        android:id="@+id/imageViewCover"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent" />
+            <ImageView
+                android:id="@+id/imageViewCover"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
 
-                </FrameLayout>
+        </FrameLayout>
     </LinearLayout>
 
     <ProgressBar
@@ -106,7 +106,7 @@
                     android:layout_width="@dimen/_38sdp"
                     android:layout_height="@dimen/_38sdp"
                     android:onClick="onClick"
-                    android:padding="12dp"
+                    android:padding="@dimen/_8sdp"
                     android:src="@drawable/ic_round_close"
                     app:tint="@color/dark_grey" />
 
@@ -149,8 +149,8 @@
                         android:layout_height="@dimen/_38sdp"
                         android:layout_marginHorizontal="@dimen/_8sdp"
                         android:onClick="onClick"
-                        android:padding="@dimen/_11sdp"
-                        android:src="@drawable/ic_bg_remover"
+                        android:padding="@dimen/_9sdp"
+                        android:src="@drawable/ic_background"
                         android:visibility="visible"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
@@ -196,11 +196,11 @@
             android:id="@+id/recyclerViewWings"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_55sdp"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            android:orientation="horizontal"
-            tools:listitem="@layout/item_neon"
             android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="@dimen/_5sdp" />
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:orientation="horizontal"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_neon" />
 
     </LinearLayout>
 

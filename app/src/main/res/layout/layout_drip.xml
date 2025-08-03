@@ -269,8 +269,7 @@
                         android:layout_width="21dp"
                         android:layout_height="21dp"
                         android:layout_centerHorizontal="true"
-                        android:src="@drawable/ic_background"
-                        app:tint="@color/icon_active_color" />
+                        android:src="@drawable/background_circle_adjust" />
 
                     <TextView
                         android:id="@+id/t2"
@@ -279,7 +278,7 @@
                         android:layout_below="@id/image_view_tool_h"
                         android:layout_centerHorizontal="true"
                         android:layout_marginTop="8dp"
-                        android:text="Background"
+                        android:text="@string/bg_shape"
                         android:textColor="@color/icon_text_color"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -311,7 +310,7 @@
                         android:layout_width="21dp"
                         android:layout_height="21dp"
                         android:layout_centerHorizontal="true"
-                        android:src="@drawable/ic_edit"
+                        android:src="@drawable/ic_background"
                         app:tint="@color/dark_grey" />
 
                     <TextView
@@ -321,7 +320,7 @@
                         android:layout_below="@id/image_view_tool_v"
                         android:layout_centerHorizontal="true"
                         android:layout_marginTop="8dp"
-                        android:text="Edit"
+                        android:text="@string/bg_remover"
                         android:textColor="@color/icon_text_color"
                         android:textSize="11sp"
                         android:textStyle="bold" />

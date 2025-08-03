@@ -267,5 +267,7 @@
     <string name="frame">Frame</string>
     <string name="art">ART</string>
     <string name="motion">MOTION</string>
+    <string name="bg_shape">BG Shape</string>
+    <string name="bg_remover">BG Remover</string>
 
 </resources>

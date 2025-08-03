@@ -1,5 +1,6 @@
 package com.photoandvideoeditor.fragment;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.AssetManager;
 import android.graphics.BitmapShader;
@@ -109,6 +110,8 @@ public class TextFragment extends DialogFragment implements View.OnClickListener
     PolishCarouselPicker texture_carousel_picker;
     SeekBar textColorOpacity;
     private int mTextAlign = 4;
+    private Boolean mTextSaveFlag = false;
+    private String mSaveText = "";
 
     @Override
     public void onTextureItemClick(int i) {
@@ -133,13 +136,18 @@ public class TextFragment extends DialogFragment implements View.OnClickListener
         bundle.putInt(EXTRA_COLOR_CODE, i);
         TextFragment textFragment = new TextFragment();
         textFragment.setArguments(bundle);
+        textFragment.mTextSaveFlag = false;
         textFragment.show(appCompatActivity.getSupportFragmentManager(), TAG);
+//        Log.d("show_tag", "show: 1st:");
         return textFragment;
     }
 
     public static TextFragment show(@NonNull AppCompatActivity appCompatActivity, PolishText addTextProperties) {
         TextFragment addTextFragment = new TextFragment();
         addTextFragment.setPolishText(addTextProperties);
+//        Log.d("show_tag", "show: 2st:");
+        addTextFragment.mTextSaveFlag = true;
+        addTextFragment.mSaveText = addTextProperties.getText();
         addTextFragment.show(appCompatActivity.getSupportFragmentManager(), TAG);
         return addTextFragment;
     }
@@ -191,6 +199,25 @@ public class TextFragment extends DialogFragment implements View.OnClickListener
     @Nullable
     public View onCreateView(@NonNull LayoutInflater layoutInflater, @Nullable ViewGroup viewGroup, @Nullable Bundle bundle) {
         return layoutInflater.inflate(R.layout.fragment_add_text, viewGroup, false);
+    }
+
+    public void onResume() {
+        super.onResume();
+       /* ViewCompat.setOnApplyWindowInsetsListener(getDialog().getWindow().getDecorView(), new OnApplyWindowInsetsListener() {
+            public final WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
+                return ViewCompat.onApplyWindowInsets(
+                        TextFragment.this.getDialog().getWindow().getDecorView(),
+                        windowInsetsCompat.inset(windowInsetsCompat.getSystemWindowInsetLeft(), 0, windowInsetsCompat.getSystemWindowInsetRight(), windowInsetsCompat.getSystemWindowInsetBottom()));
+            }
+        });*/
+
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+
+
     }
 
     public void dismissAndShowSticker() {
@@ -518,16 +545,10 @@ public class TextFragment extends DialogFragment implements View.OnClickListener
         this.textTextureItems = getTextTextures();
     }
 
-
     public void showKeyboard() {
         new Handler().postDelayed(() -> {
             this.inputMethodManager.showSoftInput(add_text_edit_text, InputMethodManager.SHOW_IMPLICIT);
         }, 500);
-    }
-
-    public void closeKeyboard() {
-        this.inputMethodManager.hideSoftInputFromWindow(add_text_edit_text.getWindowToken(),
-                0);
     }
 
     public void hideInput() {
@@ -573,18 +594,6 @@ public class TextFragment extends DialogFragment implements View.OnClickListener
         TextFragment.this.text_view_preview_effect.setBackground(gradientDrawable);
     }
 
-    public void onResume() {
-        super.onResume();
-       /* ViewCompat.setOnApplyWindowInsetsListener(getDialog().getWindow().getDecorView(), new OnApplyWindowInsetsListener() {
-            public final WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
-                return ViewCompat.onApplyWindowInsets(
-                        TextFragment.this.getDialog().getWindow().getDecorView(),
-                        windowInsetsCompat.inset(windowInsetsCompat.getSystemWindowInsetLeft(), 0, windowInsetsCompat.getSystemWindowInsetRight(), windowInsetsCompat.getSystemWindowInsetBottom()));
-            }
-        });*/
-
-    }
-
     public void updateAddTextBottomToolbarHeight(final int i) {
         new Handler().post(new Runnable() {
             public void run() {
@@ -614,6 +623,7 @@ public class TextFragment extends DialogFragment implements View.OnClickListener
         }
     }
 
+    @SuppressLint("NonConstantResourceId")
     public void onClick(View view) {
         switch (view.getId()) {
             case R.id.textViewFont:
@@ -751,6 +761,15 @@ public class TextFragment extends DialogFragment implements View.OnClickListener
                 return;
             case R.id.linear_layout_preview:
                 hideInput();
+                if (!mTextSaveFlag){
+                    dismiss();
+                    return;
+                }
+
+                this.polishText.setText(mSaveText);
+                this.inputMethodManager.hideSoftInputFromWindow(view.getWindowToken(), 0);
+                Log.d("align", "save: " + this.mTextAlign);
+                this.textEditor.onDone(this.polishText, mTextAlign);
                 dismiss();
                 return;
             default:

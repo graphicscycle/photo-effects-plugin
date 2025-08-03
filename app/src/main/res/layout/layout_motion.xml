@@ -113,8 +113,8 @@
                         android:layout_width="@dimen/_38sdp"
                         android:layout_height="@dimen/_38sdp"
                         android:onClick="onClick"
-                        android:padding="@dimen/_11sdp"
-                        android:src="@drawable/ic_bg_remover"
+                        android:padding="@dimen/_9sdp"
+                        android:src="@drawable/ic_background"
                         app:tint="@color/gray" />
 
                 </com.balysv.materialripple.MaterialRippleLayout>

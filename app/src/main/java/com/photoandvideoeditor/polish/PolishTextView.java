@@ -91,6 +91,7 @@ public class PolishTextView extends Sticker {
     }
 
     public void draw(@NonNull Canvas paramCanvas) {
+        if(staticLayout == null)  return;
         Matrix matrix = getMatrix();
         paramCanvas.save();
         paramCanvas.concat(matrix);

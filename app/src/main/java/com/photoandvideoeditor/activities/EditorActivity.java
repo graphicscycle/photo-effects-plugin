@@ -918,7 +918,7 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
             EditorActivity.this.polishView.setHandlingSticker(null);
             EditorActivity.this.textFragment();
         });
-        this.adjustSeekBar = (DegreeSeekBar) findViewById(R.id.seekbarAdjust);
+        this.adjustSeekBar = findViewById(R.id.seekbarAdjust);
         this.adjustSeekBar.setCenterTextColor(getResources().getColor(R.color.icon_active_color));
         this.adjustSeekBar.setTextColor(getResources().getColor(R.color.black));
         this.adjustSeekBar.setPointColor(getResources().getColor(R.color.icon_text_color));
@@ -933,23 +933,17 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
             }
 
             public void onScroll(int i) {
-                if (i != 0) {
-                    AdjustAdapter.AdjustModel currentAdjustModel = EditorActivity.this.mAdjustAdapter.getCurrentAdjustModel();
-                    Log.e(TAG, "onScroll: " + i + " AdjustAdapter.AdjustModel" + EditorActivity.this.mAdjustAdapter.getFilterConfig() + " " + currentAdjustModel.originValue);
+                AdjustAdapter.AdjustModel currentAdjustModel = EditorActivity.this.mAdjustAdapter.getCurrentAdjustModel();
+                currentAdjustModel.originValue = (((float) Math.abs(i + 100)) * ((currentAdjustModel.maxValue - ((currentAdjustModel.maxValue + currentAdjustModel.minValue) / 2.0f)) / 50.0f)) + currentAdjustModel.minValue;
+                EditorActivity.this.polishEditor.setAdjustFilter(EditorActivity.this.mAdjustAdapter.getFilterConfig());
+                /*if (i != 0) {
                     currentAdjustModel.originValue = (((float) Math.abs(i + 100)) * ((currentAdjustModel.maxValue - ((currentAdjustModel.maxValue + currentAdjustModel.minValue) / 2.0f)) / 50.0f)) + currentAdjustModel.minValue;
-                    Log.e(TAG, "onScroll11: " + i + " AdjustAdapter.AdjustModel" + currentAdjustModel.originValue + " " + currentAdjustModel.originValue);
-                    EditorActivity.this.polishEditor.setAdjustFilter(EditorActivity.this.mAdjustAdapter.getFilterConfig());
                 } else {
-                    AdjustAdapter.AdjustModel currentAdjustModel = EditorActivity.this.mAdjustAdapter.getCurrentAdjustModel();
-                    Log.e(TAG, "onScroll: " + i + " AdjustAdapter.AdjustModel" + EditorActivity.this.mAdjustAdapter.getFilterConfig() + " " + currentAdjustModel.originValue);
-                    currentAdjustModel.originValue = 0f;
-                    Log.e(TAG, "onScroll11: " + i + " AdjustAdapter.AdjustModel" + currentAdjustModel.originValue + " " + currentAdjustModel.originValue);
-                    EditorActivity.this.polishEditor.setAdjustFilter(EditorActivity.this.mAdjustAdapter.getFilterConfig());
-                }
-
+//                    currentAdjustModel.originValue = EditorActivity.this.mAdjustAdapter.adjustModelList.get(1).originValue; //0.1f;
+                }*/
             }
         });
-        this.adjustFilter = (DegreeSeekBar) findViewById(R.id.seekbarFilter);
+        this.adjustFilter = findViewById(R.id.seekbarFilter);
         this.adjustFilter.setCenterTextColor(getResources().getColor(R.color.icon_active_color));
         this.adjustFilter.setTextColor(getResources().getColor(R.color.black));
         this.adjustFilter.setPointColor(getResources().getColor(R.color.icon_text_color));
@@ -3102,6 +3096,7 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
                 Intent i = new Intent(EditorActivity.this, ShareActivity.class);
                 i.putExtra("path", string);
                 EditorActivity.this.startActivity(i);
+                finish();
             }
         }
 

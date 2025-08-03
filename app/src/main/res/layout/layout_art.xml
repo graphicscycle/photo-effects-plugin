@@ -94,7 +94,7 @@
             android:layout_marginEnd="10dp"
             android:onClick="onClick"
             android:padding="6dp"
-            android:src="@drawable/ic_bg_remover"
+            android:src="@drawable/ic_background"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"

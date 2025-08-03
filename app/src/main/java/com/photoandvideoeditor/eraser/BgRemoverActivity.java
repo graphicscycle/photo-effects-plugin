@@ -486,57 +486,63 @@ public class BgRemoverActivity extends BaseActivity implements OnClickListener {
 
     public void importImageFromUri() {
         this.showDialog = false;
-        final ProgressDialog show = ProgressDialog.show(this, "", getResources().getString(R.string.importing_image), true);
-        show.setCancelable(false);
-        new Thread(new Runnable() {
-            public void run() {
-                try {
-                    if (b == null) {
-                        showDialog = true;
-                    } else {
-                        orgBitmap = b.copy(b.getConfig(), true);
-                        int dpToPx = ImageUtils.dpToPx(BgRemoverActivity.this, 42.0f);
-                        BgRemoverActivity.orgBitWidth = b.getWidth();
-                        BgRemoverActivity.orgBitHeight = b.getHeight();
-                        Bitmap createBitmap = Bitmap.createBitmap(b.getWidth() + dpToPx + dpToPx, b.getHeight() + dpToPx + dpToPx, b.getConfig());
-                        Canvas canvas = new Canvas(createBitmap);
-                        canvas.drawColor(0);
-                        float f = (float) dpToPx;
-                        canvas.drawBitmap(b, f, f, null);
-                        b = createBitmap;
-                        if (b.getWidth() > width || b.getHeight() > height || (b.getWidth() < width && b.getHeight() < height)) {
-                            b = ImageUtils.resizeBitmap(b, width, height);
+        try {
+            if (!isFinishing() && !isDestroyed()) {
+                final ProgressDialog show = ProgressDialog.show(this, "", getResources().getString(R.string.importing_image), true);
+                show.setCancelable(false);
+                new Thread(new Runnable() {
+                    public void run() {
+                        try {
+                            if (b == null) {
+                                showDialog = true;
+                            } else {
+                                orgBitmap = b.copy(b.getConfig(), true);
+                                int dpToPx = ImageUtils.dpToPx(BgRemoverActivity.this, 42.0f);
+                                BgRemoverActivity.orgBitWidth = b.getWidth();
+                                BgRemoverActivity.orgBitHeight = b.getHeight();
+                                Bitmap createBitmap = Bitmap.createBitmap(b.getWidth() + dpToPx + dpToPx, b.getHeight() + dpToPx + dpToPx, b.getConfig());
+                                Canvas canvas = new Canvas(createBitmap);
+                                canvas.drawColor(0);
+                                float f = (float) dpToPx;
+                                canvas.drawBitmap(b, f, f, null);
+                                b = createBitmap;
+                                if (b.getWidth() > width || b.getHeight() > height || (b.getWidth() < width && b.getHeight() < height)) {
+                                    b = ImageUtils.resizeBitmap(b, width, height);
+                                }
+                            }
+                            Thread.sleep(1000);
+                        } catch (OutOfMemoryError e) {
+                            e.printStackTrace();
+                            showDialog = true;
+                            show.dismiss();
+                        } catch (Exception e2) {
+                            e2.printStackTrace();
+                            showDialog = true;
+                            show.dismiss();
                         }
+                        show.dismiss();
                     }
-                    Thread.sleep(1000);
-                } catch (OutOfMemoryError e) {
-                    e.printStackTrace();
-                    showDialog = true;
-                    show.dismiss();
-                } catch (Exception e2) {
-                    e2.printStackTrace();
-                    showDialog = true;
-                    show.dismiss();
-                }
-                show.dismiss();
+                }).start();
+                show.setOnDismissListener(new OnDismissListener() {
+                    @SuppressLint({"WrongConstant"})
+                    public void onDismiss(DialogInterface dialogInterface) {
+                        if (showDialog) {
+                            BgRemoverActivity stickerRemoveActivity = BgRemoverActivity.this;
+                            Toast.makeText(stickerRemoveActivity, stickerRemoveActivity.getResources().getString(R.string.import_error), Toast.LENGTH_SHORT).show();
+                            finish();
+                            return;
+                        }
+                        String str = "";
+                        ConstantsApp.rewid = str;
+                        ConstantsApp.uri = str;
+                        ConstantsApp.bitmapSticker = null;
+                        setImageBitmap();
+                    }
+                });
             }
-        }).start();
-        show.setOnDismissListener(new OnDismissListener() {
-            @SuppressLint({"WrongConstant"})
-            public void onDismiss(DialogInterface dialogInterface) {
-                if (showDialog) {
-                    BgRemoverActivity stickerRemoveActivity = BgRemoverActivity.this;
-                    Toast.makeText(stickerRemoveActivity, stickerRemoveActivity.getResources().getString(R.string.import_error), Toast.LENGTH_SHORT).show();
-                    finish();
-                    return;
-                }
-                String str = "";
-                ConstantsApp.rewid = str;
-                ConstantsApp.uri = str;
-                ConstantsApp.bitmapSticker = null;
-                setImageBitmap();
-            }
-        });
+        } catch (Exception e) {
+            return;
+        }
     }
 
     @SuppressLint({"WrongConstant"})

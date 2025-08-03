@@ -66,7 +66,7 @@ public class AdjustAdapter extends RecyclerView.Adapter<AdjustAdapter.ViewHolder
                 this.adjustModelList.get(4).originValue + "",
                 this.adjustModelList.get(5).originValue + "",
                 this.adjustModelList.get(6).originValue + "",
-                Float.valueOf(this.adjustModelList.get(7).originValue));
+                this.adjustModelList.get(7).originValue);
     }
 
     class ViewHolder extends RecyclerView.ViewHolder {

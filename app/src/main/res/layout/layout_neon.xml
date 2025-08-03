@@ -73,32 +73,32 @@
 
             <ImageView
                 android:id="@+id/imageViewCloseNeon"
-                android:layout_width="@dimen/_30sdp"
-                android:layout_height="@dimen/_30sdp"
+                android:layout_width="@dimen/_38sdp"
+                android:layout_height="@dimen/_38sdp"
                 android:layout_gravity="start|center_vertical"
                 android:onClick="onClick"
-                android:padding="@dimen/_6sdp"
+                android:padding="@dimen/_8sdp"
                 android:src="@drawable/ic_round_close"
                 app:tint="@color/dark_grey" />
 
             <ImageView
                 android:id="@+id/image_view_eraser"
-                android:layout_width="@dimen/_30sdp"
-                android:layout_height="@dimen/_30sdp"
+                android:layout_width="@dimen/_38sdp"
+                android:layout_height="@dimen/_38sdp"
                 android:layout_gravity="end|center_vertical"
                 android:layout_marginEnd="@dimen/_40sdp"
                 android:onClick="onClick"
-                android:padding="@dimen/_8sdp"
-                android:src="@drawable/ic_bg_remover"
+                android:padding="@dimen/_9sdp"
+                android:src="@drawable/ic_background"
                 app:tint="@color/gray" />
 
             <ImageView
                 android:id="@+id/imageViewSaveNeon"
-                android:layout_width="@dimen/_30sdp"
-                android:layout_height="@dimen/_30sdp"
+                android:layout_width="@dimen/_38sdp"
+                android:layout_height="@dimen/_38sdp"
                 android:layout_gravity="end|center_vertical"
                 android:onClick="onClick"
-                android:padding="@dimen/_5sdp"
+                android:padding="@dimen/_8sdp"
                 android:src="@drawable/ic_round_check"
                 app:tint="@color/dark_grey" />
 
