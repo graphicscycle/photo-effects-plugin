@@ -3086,10 +3086,6 @@ public class EditorActivity extends BaseActivity implements OnPolishEditorListen
             if (fromVideoMaker) {
                 Intent returnIntent = new Intent();
                 returnIntent.putExtra(FILE_PATH, string);
-//                returnIntent.putExtra(EXTRA_OUTPUT, saveFilePath);
-//                returnIntent.putExtra(IMAGE_IS_EDIT, mOpTimes > 0);
-
-//                FileUtils.ablumUpdate(this@, string);
                 setResult(RESULT_OK, returnIntent);
                 finish();
             } else {
