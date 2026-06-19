@@ -1,0 +1,2 @@
+-keep class org.wysaid.nativePort.** { *; }
+-keep class org.tensorflow.** { *; }
